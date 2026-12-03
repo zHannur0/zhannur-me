@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout title="Projects">
+  <h1 class="mb-8 text-3xl font-bold">Projects</h1>
+  <ul class="space-y-6">
+    {projects.map((p) => (
+      <li>
+        <a href={`/projects/${p.id}`} class="font-medium hover:underline">{p.data.title}</a>
+        <p class="text-sm text-zinc-500">{p.data.description}</p>
+      </li>
+    ))}
+  </ul>
+</Layout>

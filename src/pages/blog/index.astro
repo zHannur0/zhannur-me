@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout title="Blog">
+  <h1 class="mb-8 text-3xl font-bold">Blog</h1>
+  <ul class="space-y-6">
+    {posts.map((p) => (
+      <li>
+        <time class="text-sm text-zinc-500">{p.data.date.toISOString().slice(0, 10)}</time>
+        <a href={`/blog/${p.id}`} class="block font-medium hover:underline">{p.data.title}</a>
+      </li>
+    ))}
+  </ul>
+</Layout>

@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Layout title={entry.data.title} description={entry.data.description}>
+  <article class="space-y-4">
+    <time class="text-sm text-zinc-500">{entry.data.date.toISOString().slice(0, 10)}</time>
+    <h1 class="text-3xl font-bold">{entry.data.title}</h1>
+    <Content />
+  </article>
+</Layout>
