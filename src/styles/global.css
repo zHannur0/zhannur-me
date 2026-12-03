@@ -1,1 +1,54 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens from design/design.html (light = default, .dark on <html>) */
+:root {
+  --bg: #f5f5f4;
+  --fg: #0e0e0e;
+  --muted: #7a7a78;
+  --dim: #d6d6d3;
+  --pill: #ffffff;
+  --line: #e2e2df;
+  --live: #15803d;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0a0a0a;
+  --fg: #f2f2f0;
+  --muted: #8a8a88;
+  --dim: #2c2c2b;
+  --pill: #1b1b1b;
+  --line: #2a2a2a;
+  --live: #4ade80;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter Tight Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-pill: var(--pill);
+  --color-line: var(--line);
+  --color-live: var(--live);
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+}

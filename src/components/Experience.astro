@@ -1,0 +1,57 @@
+---
+import { experience, education } from '../data/site';
+
+const tile = 'flex h-[120px] w-[200px] flex-col justify-between overflow-hidden bg-[#F2C94C] p-3.5 text-[#111111]';
+---
+
+<section id="experience" aria-labelledby="experience-title" class="leading-[normal] px-6 pb-[120px] pt-[72px] lg:flex lg:justify-center lg:px-0 lg:pb-40 lg:pt-[100px]">
+  <div class="relative flex w-full flex-col gap-10 lg:w-[1000px] lg:gap-12">
+    <header class="flex flex-col gap-2.5 lg:gap-3.5 lg:pl-[280px]">
+      <p class="font-mono text-[10px] uppercase tracking-[1px] text-muted lg:text-[12px]">03 — Experience</p>
+      <h2 id="experience-title" class="text-[40px] leading-[40px] tracking-[-1.6px] lg:text-[64px] lg:leading-[64px] lg:tracking-[-2.6px]">Where I’ve shipped.</h2>
+    </header>
+
+    <ol class="flex flex-col gap-[30px] lg:gap-[34px]">
+      {experience.map((job) => (
+        <li class="flex flex-col gap-2 lg:flex-row lg:gap-0">
+          <!-- margin note (desktop) -->
+          <div aria-hidden="true" class="hidden h-px w-[260px] shrink-0 justify-end overflow-visible pr-[22px] pt-[30px] lg:flex">
+            {job.note && (
+              <div class="flex h-fit items-center gap-2.5">
+                <span class="whitespace-nowrap px-[9px] py-[5px] font-mono text-[11px]" style={{ background: job.note.bg, color: job.note.fg }}>{job.note.label}</span>
+                <span class="h-px w-7 bg-muted"></span>
+                <svg viewBox="0 0 12 12" class="size-3 text-muted" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3 7.5 6l-3 3" /></svg>
+              </div>
+            )}
+          </div>
+
+          <div class="flex items-center gap-3 lg:w-[140px] lg:shrink-0 lg:items-start">
+            <span class="whitespace-nowrap font-mono text-[12px] text-muted lg:text-[13px] lg:leading-[26px]">{job.years}</span>
+            {job.note && (
+              <span class="whitespace-nowrap px-[7px] py-[3px] font-mono text-[10px] lg:hidden" style={{ background: job.note.bg, color: job.note.fg }}>{job.note.label}</span>
+            )}
+          </div>
+
+          <div class="flex min-w-0 flex-1 flex-col gap-1 lg:gap-[5px]">
+            <h3 class="flex items-center gap-2.5 text-[19px] font-medium tracking-[-0.4px] lg:text-[21px]">
+              {job.company}
+              {job.current && <span class="size-[7px] rounded-full bg-live" title="Current"><span class="sr-only">(current)</span></span>}
+            </h3>
+            <p class="text-[16px] text-muted lg:text-[18px]">{job.role}</p>
+            {job.description && <p class="text-[14px] leading-[21px] text-muted lg:text-[15px] lg:leading-[23px]">{job.description}</p>}
+            <p class="font-mono text-[11px] text-muted opacity-75 lg:text-[12px]">{job.tags.join(' / ')}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <!-- Education card: pinned beside the timeline on wide screens, inline otherwise -->
+    <div class:list={[tile, 'origin-top-left rotate-[4deg] min-[1440px]:absolute min-[1440px]:left-[994px] min-[1440px]:top-[230px] lg:max-[1439px]:ml-[400px]']}>
+      <span class="whitespace-nowrap font-mono text-[9.5px] tracking-[0.5px] opacity-70">{education.label}</span>
+      <div class="flex flex-col gap-0.5">
+        <span class="whitespace-nowrap text-[29px] font-medium leading-none tracking-[-0.8px]">{education.big}</span>
+        <span class="text-[11px] opacity-80">{education.sub}</span>
+      </div>
+    </div>
+  </div>
+</section>

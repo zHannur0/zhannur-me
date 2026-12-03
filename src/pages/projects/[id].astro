@@ -11,13 +11,15 @@ const { Content } = await render(entry);
 ---
 
 <Layout title={entry.data.title} description={entry.data.description}>
+  <main class="mx-auto max-w-3xl px-6 pb-40 pt-24">
   <article class="prose-custom space-y-4">
     <h1 class="text-3xl font-bold">{entry.data.title}</h1>
-    <p class="text-zinc-500">{entry.data.description}</p>
+    <p class="text-muted">{entry.data.description}</p>
     <div class="flex gap-4 text-sm">
       {entry.data.link && <a href={entry.data.link} class="underline">Live</a>}
       {entry.data.repo && <a href={entry.data.repo} class="underline">Source</a>}
     </div>
     <Content />
   </article>
+  </main>
 </Layout>

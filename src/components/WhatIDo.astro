@@ -1,0 +1,74 @@
+---
+import { services, dailyDrivers } from '../data/site';
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+
+<section id="what-i-do" aria-labelledby="what-title" class="px-6 pb-10 pt-[72px] leading-[normal] lg:flex lg:justify-center lg:px-0 lg:pb-[60px] lg:pt-[120px]">
+  <div class="relative flex w-full flex-col gap-9 lg:w-[1000px] lg:gap-14 lg:pl-[280px]">
+    <header class="flex flex-col gap-2.5 lg:gap-3.5">
+      <p class="font-mono text-[10px] uppercase tracking-[1px] text-muted lg:text-[12px]">02 — What I do</p>
+      <h2 id="what-title" class="text-[40px] leading-[40px] tracking-[-1.6px] lg:text-[64px] lg:leading-[64px] lg:tracking-[-2.6px]">What I do.</h2>
+    </header>
+
+    <ul class="border-b border-line" data-accordion>
+      {services.map((s, i) => {
+        const open = i === 0;
+        return (
+          <li class="border-t border-line">
+            <button
+              type="button"
+              id={`svc-${i}`}
+              aria-expanded={String(open)}
+              aria-controls={`svc-panel-${i}`}
+              class="group flex w-full items-start py-5 text-left lg:py-[26px]"
+            >
+              <span class="w-10 shrink-0 font-mono text-[13px] leading-[29px] text-muted transition-colors group-aria-expanded:text-live lg:w-[140px]">{pad(i)}</span>
+              <span class="min-w-0 flex-1 text-[20px] font-medium tracking-[-0.7px] lg:text-[26px]">{s.title}</span>
+              <svg viewBox="0 0 20 20" class="mt-2 size-5 shrink-0 text-muted transition-[transform,color] duration-300 group-hover:text-fg group-aria-expanded:rotate-180 group-aria-expanded:text-fg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>
+            </button>
+            <div
+              id={`svc-panel-${i}`}
+              role="region"
+              aria-labelledby={`svc-${i}`}
+              data-open={String(open)}
+              class="grid grid-rows-[0fr] transition-[grid-template-rows,margin] duration-300 ease-out data-[open=true]:-mt-2.5 data-[open=true]:grid-rows-[1fr] lg:data-[open=true]:-mt-4"
+            >
+              <div class="overflow-hidden">
+                <div class="flex flex-col gap-2.5 pb-5 pl-10 pr-5 lg:pb-[26px] lg:pl-[140px]">
+                  <p class="text-[15px] leading-[23px] text-muted lg:text-[17px] lg:leading-[26px]">{s.description}</p>
+                  <p class="font-mono text-[11px] text-muted opacity-75 lg:text-[12px]">{s.tags.join(' / ')}</p>
+                </div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+
+    <!-- Daily drivers card, in the left margin on wide screens -->
+    <div aria-hidden="true" class="absolute -left-[100px] top-[280px] hidden h-[120px] w-[210px] origin-top-left -rotate-3 flex-col justify-between overflow-hidden bg-[#111827] p-3.5 xl:flex">
+      <span class="whitespace-nowrap font-mono text-[9.5px] tracking-[0.5px] text-[#9BE89BB3]">{dailyDrivers.label}</span>
+      <div class="flex flex-col gap-0.5">
+        <span class="whitespace-nowrap text-[29px] font-medium leading-none tracking-[-0.8px] text-[#9BE89B]">{dailyDrivers.big}</span>
+        <span class="text-[11px] text-[#E5E7EBCC]">{dailyDrivers.sub}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // One panel open at a time; clicking the open one closes it.
+  document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((list) => {
+    const buttons = [...list.querySelectorAll<HTMLButtonElement>('button[aria-controls]')];
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+        buttons.forEach((b) => {
+          const open = b === btn && willOpen;
+          b.setAttribute('aria-expanded', String(open));
+          document.getElementById(b.getAttribute('aria-controls')!)!.dataset.open = String(open);
+        });
+      }),
+    );
+  });
+</script>

@@ -6,13 +6,15 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, 
 ---
 
 <Layout title="Blog">
+  <main class="mx-auto max-w-3xl px-6 pb-40 pt-24">
   <h1 class="mb-8 text-3xl font-bold">Blog</h1>
   <ul class="space-y-6">
     {posts.map((p) => (
       <li>
-        <time class="text-sm text-zinc-500">{p.data.date.toISOString().slice(0, 10)}</time>
+        <time class="text-sm text-muted">{p.data.date.toISOString().slice(0, 10)}</time>
         <a href={`/blog/${p.id}`} class="block font-medium hover:underline">{p.data.title}</a>
       </li>
     ))}
   </ul>
+  </main>
 </Layout>

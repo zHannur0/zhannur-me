@@ -1,0 +1,116 @@
+---
+import { site, nav, contactHref } from '../data/site';
+import SunMoon from './icons/SunMoon.astro';
+import Mouse from './icons/Mouse.astro';
+import Menu from './icons/Menu.astro';
+import ArrowUpRight from './icons/ArrowUpRight.astro';
+
+interface Props { scrollCue?: boolean }
+const { scrollCue = false } = Astro.props;
+const pill = 'bg-pill outline outline-1 -outline-offset-[0.5px] outline-line';
+const links = nav.filter((l) => l.label !== 'Contact').concat(nav.filter((l) => l.label === 'Contact'));
+const initials = site.name.split(/\s+/).map((w) => w[0]).join('').replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase();
+// Progress ring: r so that the 2.4px stroke sits flush inside the 40px mark
+const R = 18.8;
+const C = 2 * Math.PI * R;
+---
+
+<nav aria-label="Main" class="fixed inset-x-6 bottom-6 z-50 md:inset-x-auto md:bottom-[22px] md:left-1/2 md:-translate-x-1/2">
+  <!-- mobile menu sheet -->
+  <div id="nav-sheet" hidden class:list={['mb-2 rounded-[26px] p-1.5 md:hidden', pill]}>
+    {links.map(({ label, href }) => (
+      <a href={href} class="block rounded-[20px] px-4 py-3 text-[16px] text-muted hover:text-fg">{label}</a>
+    ))}
+    <a href={contactHref} class="mt-1 flex h-11 items-center justify-center gap-1.5 rounded-[22px] bg-fg text-[15px] font-medium text-bg">
+      Let’s talk <ArrowUpRight />
+    </a>
+  </div>
+
+  <div class:list={['flex h-[52px] items-center gap-1.5 rounded-[26px] p-1.5', pill]}>
+    <!-- Progress mark: ring fills with page scroll -->
+    <a href="/" aria-label={`${site.name}, home`} class="relative grid size-10 shrink-0 place-items-center">
+      <svg viewBox="0 0 40 40" class="absolute inset-0 -rotate-90" aria-hidden="true">
+        <circle cx="20" cy="20" r={R} fill="none" stroke="var(--line)" stroke-width="2.4" />
+        <circle id="nav-progress" cx="20" cy="20" r={R} fill="none" stroke="var(--fg)" stroke-width="2.4" stroke-dasharray={C} stroke-dashoffset={C} data-c={C} />
+      </svg>
+      <span class="font-mono text-[11px] font-semibold">{initials}</span>
+    </a>
+
+    <a href="/" class="mr-auto whitespace-nowrap text-[16px] font-medium tracking-[-0.3px]">{site.name}</a>
+
+    <span class="hidden h-5 w-px shrink-0 bg-line md:block" aria-hidden="true"></span>
+
+    <ul class="hidden shrink-0 items-center gap-1 md:flex">
+      {links.map(({ label, href }) => (
+        <li><a href={href} class="block px-2.5 py-2 text-[13px] text-muted transition-colors hover:text-fg">{label}</a></li>
+      ))}
+    </ul>
+
+    <button type="button" data-theme-toggle aria-label="Toggle dark mode" class="grid size-9 shrink-0 place-items-center rounded-[18px] transition-colors hover:bg-line">
+      <SunMoon />
+    </button>
+
+    <a href={contactHref} class="hidden h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[20px] bg-fg px-4 text-[13px] font-medium text-bg transition-opacity hover:opacity-85 md:flex">
+      Let’s talk <ArrowUpRight />
+    </a>
+
+    <button type="button" id="nav-menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet" class="grid size-9 shrink-0 place-items-center rounded-[18px] md:hidden">
+      <Menu />
+    </button>
+  </div>
+</nav>
+
+{scrollCue && (
+  <button
+    type="button"
+    id="scroll-cue"
+    aria-label="Scroll down"
+    class:list={['fixed bottom-[22px] right-6 z-50 hidden size-[52px] place-items-center rounded-[26px] transition-opacity duration-300 md:grid', pill]}
+  >
+    <Mouse />
+  </button>
+)}
+
+<script>
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }),
+  );
+
+  const menu = document.getElementById('nav-menu');
+  const sheet = document.getElementById('nav-sheet');
+  menu?.addEventListener('click', () => {
+    const open = sheet!.hidden;
+    sheet!.hidden = !open;
+    menu.setAttribute('aria-expanded', String(open));
+  });
+  sheet?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) {
+      sheet.hidden = true;
+      menu?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  const ring = document.getElementById('nav-progress');
+  const cue = document.getElementById('scroll-cue');
+  cue?.addEventListener('click', () => window.scrollBy({ top: window.innerHeight, behavior: 'smooth' }));
+
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (ring) {
+      const c = Number(ring.dataset.c);
+      ring.setAttribute('stroke-dashoffset', String(c * (1 - p)));
+    }
+    if (cue) {
+      const atEnd = p > 0.995;
+      cue.style.opacity = atEnd ? '0' : '1';
+      cue.style.pointerEvents = atEnd ? 'none' : 'auto';
+    }
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+</script>
