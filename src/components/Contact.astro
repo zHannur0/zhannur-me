@@ -9,7 +9,7 @@ const channels = [
 ];
 const footerLinks = [
   { label: 'GitHub', href: site.github, external: true },
-  ...(site.cv ? [{ label: 'Download CV', href: site.cv, external: false, download: true }] : []),
+  ...(site.cv ? [{ label: 'CV', href: site.cv, external: true }] : []),
 ];
 const icons: Record<string, string> = {
   mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
@@ -55,7 +55,7 @@ const icons: Record<string, string> = {
           <Tag
             href={c.href || undefined}
             target={external ? '_blank' : undefined}
-            rel={external ? 'noopener' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
             class="group flex h-full flex-col justify-between gap-[18px] py-[18px] transition-colors duration-200 md:h-[150px] md:gap-0 md:p-[22px] md:hover:bg-fg md:hover:text-bg md:focus-visible:bg-fg md:focus-visible:text-bg outline-none"
           >
             <span class="flex items-center justify-between">
@@ -76,7 +76,7 @@ const icons: Record<string, string> = {
     <span>© {new Date().getFullYear()} {site.fullName}</span>
     <nav aria-label="Footer" class="flex gap-6">
       {footerLinks.map((l) => (
-        <a href={l.href} class="transition-colors hover:text-fg" target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined} download={(l as any).download || undefined}>{l.label}</a>
+        <a href={l.href} class="transition-colors hover:text-fg" target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener noreferrer' : undefined}>{l.label}</a>
       ))}
       <a href="#top" data-top class="transition-colors hover:text-fg">Back to top ↑</a>
     </nav>

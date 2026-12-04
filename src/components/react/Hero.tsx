@@ -1,13 +1,15 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
-import { desktopTiles, mobileTiles, type Tile } from '../../data/tiles';
-import { hero } from '../../data/site';
+import cardData from '../../data/hero-cards.json';
+import { hero, heroCards } from '../../data/site';
+import MockNode, { u, type Node } from './MockNode';
+import { heroVisuals, VISUAL_BASE } from '../../data/heroVisuals';
 
 /*
  * Scroll states (from the Pencil frames):
- *   0.00  Start     – tiles in place, only "Software engineer."
- *   0.45  Scrolling – tiles drift outward ~25% and grow 1.35x, line 2 in grey
- *   0.80  Settled   – tiles gone, line 2 in full colour
+ *   0.00  Start     – cards in place, only "Software engineer."
+ *   0.45  Scrolling – cards at their "2 Scrolling" spots (further out, bigger), line 2 in grey
+ *   0.80  Settled   – cards gone, line 2 in full colour
  */
 const STEPS = [0, 0.45, 0.8];
 
@@ -24,10 +26,10 @@ export default function Hero() {
   return (
     <section ref={ref} className="relative h-[300vh]" aria-label="Intro">
       <div className="sticky top-0 h-svh overflow-hidden">
-        <TileLayer tiles={desktopTiles} frame={[1440, 900]} k={[0.25, 0.7]} scale={[1.35, 1.7]} progress={scrollYProgress} reduce={!!reduce} className="hidden md:block" />
-        <TileLayer tiles={mobileTiles} frame={[390, 844]} k={[0.3, 0.8]} scale={[1.2, 1.5]} progress={scrollYProgress} reduce={!!reduce} className="md:hidden" />
+        <CardLayer layout={cardData.desktop as Layout} progress={scrollYProgress} reduce={!!reduce} className="hidden md:block" />
+        <CardLayer layout={cardData.mobile as Layout} progress={scrollYProgress} reduce={!!reduce} className="md:hidden" />
 
-        <div className="relative z-10 flex h-full items-center justify-center px-6">
+        <div className="pointer-events-none relative z-10 flex h-full items-center justify-center px-6">
           <motion.h1
             style={reduce ? undefined : { y: blockY }}
             className="text-center font-normal text-[42px] leading-[44px] tracking-[-1.6px] md:text-[clamp(56px,7.2vw,104px)] md:leading-[1.05] md:tracking-[-0.038em]"
@@ -54,70 +56,103 @@ export default function Hero() {
   );
 }
 
-type LayerProps = {
-  tiles: Tile[];
-  frame: [number, number];
-  k: [number, number];
-  scale: [number, number];
-  progress: MotionValue<number>;
-  reduce: boolean;
-  className?: string;
+type Card = {
+  id: string;
+  x: number; y: number; w: number; rot: number;
+  visual: { h: number; fill: string; r: number; children: Node[] };
+  to: { x: number; y: number; w: number };
 };
+type Layout = { frame: [number, number]; base: number; cards: Card[] };
+type LayerProps = { layout: Layout; progress: MotionValue<number>; reduce: boolean; className?: string };
 
-function TileLayer({ tiles, frame, k, scale, progress, reduce, className }: LayerProps) {
-  const [fw, fh] = frame;
+/** How much further the cards travel between "Scrolling" and "Settled", relative to Start→Scrolling. */
+const OVERSHOOT = 2.2;
+
+function CardLayer({ layout, progress, reduce, className }: LayerProps) {
+  const [fw, fh] = layout.frame;
   return (
     <div
       aria-hidden
       className={`pointer-events-none absolute inset-0 ${className ?? ''}`}
       // --u = one design pixel, scaled so the frame fits the viewport
-      style={{ '--u': `min(calc(100vw / ${fw}), calc(100svh / ${fh}))` } as any}
+      style={{ '--u': `min(calc(100vw / ${fw}), calc(100svh / ${fh}))`, '--u0': 'var(--u)' } as any}
     >
-      <div className="absolute left-1/2 top-1/2" style={{ width: `calc(${fw} * var(--u))`, height: `calc(${fh} * var(--u))`, transform: 'translate(-50%, -50%)' }}>
-        {tiles.map((t) => (
-          <TileView key={t.id} t={t} frame={frame} k={k} scale={scale} progress={progress} reduce={reduce} />
+      <div className="absolute left-1/2 top-1/2" style={{ width: u(fw), height: u(fh), transform: 'translate(-50%, -50%)' }}>
+        {layout.cards.map((c) => (
+          <SnapshotCard key={c.id} c={c} base={layout.base} progress={progress} reduce={reduce} />
         ))}
       </div>
     </div>
   );
 }
 
-function TileView({ t, frame, k, scale, progress, reduce }: { t: Tile } & Omit<LayerProps, 'tiles' | 'className'>) {
-  const [fw, fh] = frame;
-  // Vector from frame centre to tile centre, in design px; tiles drift along it.
-  const vx = t.x + t.w / 2 - fw / 2;
-  const vy = t.y + t.h / 2 - fh / 2;
-  const x = useTransform(progress, STEPS, ['0', `calc(${vx * k[0]} * var(--u))`, `calc(${vx * k[1]} * var(--u))`]);
-  const y = useTransform(progress, STEPS, ['0', `calc(${vy * k[0]} * var(--u))`, `calc(${vy * k[1]} * var(--u))`]);
-  const s = useTransform(progress, STEPS, [1, scale[0], scale[1]]);
+function SnapshotCard({ c, base, progress, reduce }: { c: Card; base: number } & Omit<LayerProps, 'layout' | 'className'>) {
+  const k = c.w / base; // the whole card scales with its width, as in the Pencil component
+  const pad = 5 * k;
+  // Rough card height (visual + caption) so the scroll motion can track the card's centre.
+  const h = c.visual.h + k * 75;
+  const s1 = c.to.w / c.w;
+  const dx = c.to.x + c.to.w / 2 - (c.x + c.w / 2);
+  const dy = c.to.y + (h * s1) / 2 - (c.y + h / 2);
+  const x = useTransform(progress, STEPS, ['0px', u(dx), u(dx * OVERSHOOT)]);
+  const y = useTransform(progress, STEPS, ['0px', u(dy), u(dy * OVERSHOOT)]);
+  const scale = useTransform(progress, STEPS, [1, s1, 1 + (s1 - 1) * OVERSHOOT]);
   const opacity = useTransform(progress, [0, STEPS[1], STEPS[2] - 0.08], [1, 1, 0]);
-
-  const px = (n: number) => `calc(${n} * var(--u))`;
-  const pad = t.w < 170 ? 10 : 14;
+  const pointerEvents = useTransform(opacity, (o) => (o > 0.5 ? 'auto' : 'none'));
+  const t = heroCards[c.id];
+  const custom = heroVisuals[c.id];
+  const art = custom ? (
+    // hand-made visual: drawn at VISUAL_BASE width, rescaled to this card
+    <div className="snap-art absolute inset-0" style={{ '--u': `calc(var(--u0) * ${(c.w - 2 * pad) / VISUAL_BASE})` } as any}>
+      {custom.children.map((n, i) => <MockNode key={i} node={n} />)}
+    </div>
+  ) : (
+    <div className="snap-art absolute inset-0">
+      {c.visual.children.map((n, i) => <MockNode key={i} node={n} />)}
+    </div>
+  );
+  const body = (
+    <>
+      <div className="relative overflow-hidden" style={{ height: u(c.visual.h), background: custom?.fill ?? c.visual.fill, borderRadius: u(c.visual.r) }}>
+        {art}
+      </div>
+      {t && (
+        <div className="flex flex-col" style={{ gap: u(2 * k), padding: `${u(9 * k)} ${u(5 * k)} ${u(4 * k)}` }}>
+          <div className="flex justify-between font-mono text-muted" style={{ fontSize: u(9.5 * k) }}>
+            <span>{t.company}</span>
+            <span>{t.year}</span>
+          </div>
+          <div className="flex items-center justify-between font-medium leading-tight" style={{ fontSize: u(19 * k), letterSpacing: u(-0.5 * k) }}>
+            {t.metric}
+            {t.href && (
+              <svg viewBox="0 0 24 24" className="snap-arrow" style={{ width: u(16 * k), height: u(16 * k) }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+              </svg>
+            )}
+          </div>
+          {t.note && <div className="leading-tight text-muted" style={{ fontSize: u(11.5 * k) }}>{t.note}</div>}
+        </div>
+      )}
+    </>
+  );
+  const cardClass = 'snap flex flex-col border border-line bg-surface';
+  const cardStyle = { padding: u(pad), borderRadius: u(6 * k), '--rot': c.rot } as any;
 
   return (
     <motion.div
-      className="absolute flex flex-col justify-between overflow-hidden"
+      className="snap-wrap absolute hover:z-20"
       style={{
-        left: px(t.x), top: px(t.y), width: px(t.w), height: px(t.h), padding: px(pad),
-        background: t.bg, color: t.fg,
-        ...(reduce ? {} : { x, y, scale: s, opacity }),
+        left: u(c.x), top: u(c.y), width: u(c.w),
+        rotate: c.rot,
+        pointerEvents: reduce ? 'auto' : pointerEvents,
+        ...(reduce ? {} : { x, y, scale, opacity }),
       }}
     >
-      <div className="whitespace-nowrap font-mono" style={{ fontSize: px(t.code ? 10 : pad === 10 ? 8 : 9.5), letterSpacing: t.code ? 0 : '0.05em', opacity: t.code ? 1 : 0.7, color: t.code ? '#9BE89B88' : undefined }}>
-        {t.label}
-      </div>
-      {t.code ? (
-        <div className="flex flex-col font-mono" style={{ fontSize: px(t.size), gap: px(4) }}>
-          {t.code.map((l, i) => (
-            <span key={i} className="whitespace-pre" style={{ color: i === 0 ? '#9BE89B' : undefined }}>{l}</span>
-          ))}
-        </div>
+      {t?.href ? (
+        // the layer is aria-hidden and GitHub is linked in the footer, so keep this out of the tab order
+        <a href={t.href} target="_blank" rel="noopener noreferrer" tabIndex={-1} className={cardClass} style={cardStyle}>{body}</a>
       ) : (
-        <div className="flex flex-col" style={{ gap: px(2) }}>
-          <div className="whitespace-nowrap font-medium leading-none tracking-[-0.03em]" style={{ fontSize: px(t.size) }}>{t.big}</div>
-          <div className="leading-tight opacity-80" style={{ fontSize: px(pad === 10 ? 9 : 11) }}>{t.sub}</div>
-        </div>
+        <div className={cardClass} style={cardStyle}>{body}</div>
       )}
     </motion.div>
   );

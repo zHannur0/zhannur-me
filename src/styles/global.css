@@ -11,6 +11,7 @@
   --muted: #7a7a78;
   --dim: #d6d6d3;
   --pill: #ffffff;
+  --surface: #ffffff;
   --line: #e2e2df;
   --live: #15803d;
   color-scheme: light;
@@ -21,6 +22,7 @@
   --muted: #8a8a88;
   --dim: #2c2c2b;
   --pill: #1b1b1b;
+  --surface: #121212;
   --line: #2a2a2a;
   --live: #4ade80;
   color-scheme: dark;
@@ -34,6 +36,7 @@
   --color-muted: var(--muted);
   --color-dim: var(--dim);
   --color-pill: var(--pill);
+  --color-surface: var(--surface);
   --color-line: var(--line);
   --color-live: var(--live);
 }
@@ -51,4 +54,37 @@ html {
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none; }
+}
+
+/* Hero snapshot cards: lift, straighten and zoom the visual on hover */
+.snap {
+  box-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) #00000040;
+}
+.snap-arrow {
+  opacity: 0;
+  transform: translate(-20%, 20%);
+}
+@media (hover: hover) {
+  .snap,
+  .snap-art,
+  .snap-arrow {
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s, opacity 0.3s;
+  }
+  .snap-wrap:hover .snap {
+    transform: translateY(calc(-8 * var(--u))) rotate(calc(var(--rot) * -1deg)) scale(1.05);
+    box-shadow: 0 calc(24 * var(--u)) calc(48 * var(--u)) #00000059;
+  }
+  .snap-wrap:hover .snap-art {
+    transform: scale(1.06);
+  }
+  .snap-wrap:hover .snap-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snap-wrap:hover .snap,
+  .snap-wrap:hover .snap-art {
+    transform: none;
+  }
 }

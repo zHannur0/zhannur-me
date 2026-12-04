@@ -1,6 +1,7 @@
 ---
 import { projects } from '../data/site';
 import mocks from '../data/mocks.json';
+import { projectMocks } from '../data/projectMocks';
 import MockNode, { type Node } from './MockNode.astro';
 import ArrowUpRight from './icons/ArrowUpRight.astro';
 
@@ -23,7 +24,7 @@ const years = projects.map((p) => p.years).join(' ');
 
   <ul class="grid grid-cols-1 border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
     {projects.map((p, i) => {
-      const mock = (mocks as Record<string, Node>)[p.id];
+      const mock = (mocks as Record<string, Node>)[p.id] ?? projectMocks[p.id];
       // Every mock sits in a 200x133 box: 180x120 at rest, 200x133 when open.
       const s0 = 180 / mock.w!;
       const s1 = 200 / mock.w!;
@@ -32,8 +33,8 @@ const years = projects.map((p) => p.years).join(' ');
         <li class="border-b border-r border-line">
           <Tag
             href={p.href}
-            target={p.href?.startsWith('http') ? '_blank' : undefined}
-            rel={p.href?.startsWith('http') ? 'noopener' : undefined}
+            target={p.href ? '_blank' : undefined}
+            rel={p.href ? 'noopener noreferrer' : undefined}
             class="cell group relative flex h-[300px] flex-col overflow-hidden p-5 outline-none transition-colors duration-300 hover:bg-(--tile) focus-visible:bg-(--tile)"
             style={{ '--tile': p.tile, '--ink': p.ink, '--s0': s0, '--s1': s1 }}
           >
@@ -60,9 +61,11 @@ const years = projects.map((p) => p.years).join(' ');
             <div class="pointer-events-none absolute bottom-5 left-5 flex w-[210px] translate-y-3 flex-col items-start gap-1.5 text-(--ink) opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-75 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
               <span class="text-[30px] font-medium tracking-[-1px]">{p.title}</span>
               <span class="w-[200px] text-[14px] leading-[1.45] opacity-85">{p.description}</span>
-              <span class="flex items-center gap-1.5 rounded-2xl bg-(--ink) px-3 py-[7px] text-[12px] font-medium text-(--tile)">
-                View project <ArrowUpRight />
-              </span>
+              {p.href && (
+                <span class="flex items-center gap-1.5 rounded-2xl bg-(--ink) px-3 py-[7px] text-[12px] font-medium text-(--tile)">
+                  View project <ArrowUpRight />
+                </span>
+              )}
             </div>
           </Tag>
         </li>

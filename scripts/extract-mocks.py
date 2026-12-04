@@ -25,6 +25,10 @@ def pad(p):
     if isinstance(p, (int, float)): return [p, p]
     return p
 
+def is_nda_badge(n):
+    # the lock + "NDA" pill on the Globerce mock-up is left out on purpose
+    return any(c.get('content') == 'NDA' for c in n.get('children', []) or [])
+
 def conv(n):
     t = n.get('type')
     o = {'t': t}
@@ -37,7 +41,7 @@ def conv(n):
     if 'padding' in n: o['pad'] = pad(n['padding'])
     if t == 'frame':
         o['auto'] = n.get('layout') != 'none'  # auto-layout (flex row) vs absolute children
-        o['children'] = [conv(c) for c in n.get('children', []) if c.get('enabled', True)]
+        o['children'] = [conv(c) for c in n.get('children', []) if c.get('enabled', True) and not is_nda_badge(c)]
     return o
 
 grid = find(pen['children'], GRID)

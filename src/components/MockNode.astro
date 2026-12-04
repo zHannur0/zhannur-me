@@ -6,7 +6,7 @@ export type Node = {
   fill?: string; r?: number; stroke?: string; sw?: number; opacity?: number;
   text?: string; size?: number; font?: 'mono' | 'sans';
   icon?: string; gap?: number; pad?: [number, number]; blur?: number;
-  auto?: boolean; children?: Node[];
+  auto?: boolean; center?: boolean; children?: Node[];
 };
 interface Props { node: Node; inFlow?: boolean }
 const { node: n, inFlow = false } = Astro.props;
@@ -32,6 +32,8 @@ const base: Record<string, string | number | undefined> = {
 
 {n.t === 'icon' && (
   <svg viewBox="0 0 24 24" fill="none" stroke={n.fill} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style={base}>
+    {n.icon === 'check' && <path d="M20 6 9 17l-5-5" />}
+    {n.icon === 'play' && <path d="M6 3v18l15-9z" fill={n.fill} />}
     {n.icon === 'lock' && <><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>}
     {n.icon === 'sparkles' && <><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></>}
   </svg>
@@ -39,7 +41,7 @@ const base: Record<string, string | number | undefined> = {
 
 {n.t === 'frame' && (
   <div
-    class:list={[n.auto ? 'flex items-center' : '', 'overflow-hidden']}
+    class:list={[n.center ? 'flex items-center justify-center' : n.auto ? 'flex items-center' : '', 'overflow-hidden']}
     style={{
       ...base,
       background: n.fill,
@@ -49,6 +51,6 @@ const base: Record<string, string | number | undefined> = {
       filter: n.blur ? `blur(${n.blur / 2}px)` : undefined,
     }}
   >
-    {n.children?.map((c) => <Astro.self node={c} inFlow={n.auto} />)}
+    {n.children?.map((c) => <Astro.self node={c} inFlow={n.auto || n.center} />)}
   </div>
 )}

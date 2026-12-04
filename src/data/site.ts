@@ -22,18 +22,28 @@ export const nav = [
 
 export const hero = {
   line1: 'Software engineer.',
-  line2: 'I help you sell your product.',
+  line2: 'I build products people use.',
+};
+
+/** Captions on the hero snapshot cards. Keys are card slots in src/data/hero-cards.json;
+ *  kami, zerde, digis and glob use the hand-made visuals in src/data/heroVisuals.ts. */
+export const heroCards: Record<string, { company: string; year: string; metric: string; note?: string; href?: string }> = {
+  kami: { company: 'LeetCode', year: '200+ problems', metric: 'Problem solver' },
+  zerde: { company: 'Systems', year: 'end to end', metric: 'Architecture' },
+  akv: { company: 'Clean code', year: 'daily', metric: 'Code reviews' },
+  digis: { company: 'Delivery', year: 'every PR', metric: 'Deploy & CI/CD' },
+  glob: { company: 'Experience', year: '2022–now', metric: '4 years' },
+  stack: { company: 'Stack', year: 'daily', metric: 'React + Node', note: 'and FastAPI when Python fits' },
+  gh: { company: 'GitHub', year: 'always', metric: '@zHannur0', note: 'side projects live here', href: site.github },
 };
 
 // Story paragraph. Each inner array is one line on desktop (matches the design's line breaks).
 export const story: string[] = [
   'I build products people use every day.',
   'Software developer and product-minded',
-  'engineer. I’ve shipped software for 10,000+',
-  'restaurants, a nationwide school platform',
-  'and AI tools for educators. I work from',
-  'business problem to production code,',
-  'not just from ticket to ticket.',
+  'engineer. I work from business problem',
+  'to production code, not just from',
+  'ticket to ticket.',
 ];
 
 export const companies = [
@@ -59,10 +69,10 @@ export type Job = {
 
 export const experience: Job[] = [
   { company: 'Globerce Capital', years: '2026 — Now', role: 'Software Developer', current: true,
-    description: 'Lead frontend for two products: architecture, technical direction and code quality.',
+    description: 'Building two products end to end: architecture, technical decisions and code quality.',
     tags: ['architecture', 'frontend', 'backend'] },
   { company: 'Akvelon', years: '2026', role: 'Software Developer',
-    description: 'Code reviews and product work impacting global operations (under NDA).',
+    description: 'Code reviews and product development for international clients.',
     tags: ['code review', 'product development'] },
   { company: 'ZERDE AI', years: '2025 — Now', role: 'Product Owner', current: true,
     description: 'AI tools that generate video, slides, games and lesson materials for educators.',
@@ -71,7 +81,7 @@ export const experience: Job[] = [
   { company: 'Kami Group', years: '2024 — 2026', role: 'Software Developer',
     description: 'Online menus, orders, payments, delivery and maps that work on every device.',
     tags: ['menus', 'orders', 'payments', 'maps'],
-    note: { label: '10,000+ venues', bg: '#E8572A', fg: '#FFFFFF' } },
+    note: { label: '4,000+ venues', bg: '#E8572A', fg: '#FFFFFF' } },
   { company: 'Digis AV', years: '2024', role: 'Software Engineer',
     description: 'Frontend of a nationwide school platform: dashboards, school maps, games.',
     tags: ['dashboards', 'school maps', 'edu games'],
@@ -87,9 +97,9 @@ export type Service = { title: string; description: string; tags: string[] };
 
 // "What I do" accordion. Only #1 has copy in the design; #2–#4 are drafts. TODO: review/rewrite.
 export const services: Service[] = [
-  { title: 'Frontend architecture',
-    description: 'React, Next.js and TypeScript apps built to scale and stay maintainable.',
-    tags: ['react', 'next.js', 'typescript', 'redux'] },
+  { title: 'Project architecture',
+    description: 'How the code is organized, how data moves through it and how it will grow, decided early so the project stays easy to change.',
+    tags: ['structure', 'data flow', 'typescript', 'next.js'] },
   { title: 'End-to-end features',
     description: 'From database to interface: NestJS and FastAPI backends, Postgres, and the UI that ships with them.',
     tags: ['nestjs', 'fastapi', 'postgres', 'docker'] },
@@ -104,30 +114,30 @@ export const services: Service[] = [
 export const dailyDrivers = { label: 'DAILY DRIVERS', big: 'TS · React', sub: 'NestJS · FastAPI · Docker' };
 
 export type Project = {
-  id: 'kami' | 'zerde' | 'digis' | 'glob' | 'akv' | 'gh'; // mock-up key in mocks.json
+  id: string; // mock-up key in mocks.json (from Pencil) or projectMocks.ts (hand-made)
   title: string;
   client: string;
   years: string;
   description: string;
   tile: string; // cell colour on hover
   ink: string; // text colour on top of the tile
-  href?: string; // TODO: project / repo links
+  href?: string; // opens in a new tab
 };
 
-// "Selected work" grid. Online Menu and ZERDE copy come from the design; the rest are drafts. TODO: review.
+// "Selected work" grid. TODO: years for fams, Mynnanbir, Edukey Code and Shaqyru; Shaqyru link.
 export const projects: Project[] = [
   { id: 'kami', title: 'Online Menu', client: 'Kami Group', years: '2024–26', tile: '#E8572A', ink: '#FFFFFF',
-    description: 'Menus, orders, payments and delivery for 10,000+ venues.' },
+    description: 'QR menus with orders, payments and delivery for 4,000+ venues.', href: 'https://promo.kamiqr.com/' },
   { id: 'zerde', title: 'ZERDE AI', client: 'Product Owner', years: '2025–', tile: '#EDEDEA', ink: '#111111',
-    description: 'Generates lessons, slides, videos and games for educators.' },
-  { id: 'digis', title: 'School Platform', client: 'Digis AV', years: '2024', tile: '#2B59C3', ink: '#FFFFFF',
-    description: 'Dashboards, school maps and games, used daily nationwide.' },
-  { id: 'glob', title: 'Two Products', client: 'Globerce Capital', years: '2026–', tile: '#0F3D2E', ink: '#E6F2EC',
-    description: 'Frontend lead on two fintech products. Details under NDA.' },
-  { id: 'akv', title: 'Global Ops', client: 'Akvelon', years: '2026', tile: '#111827', ink: '#E5E7EB',
-    description: 'Code reviews and product work for global operations.' },
-  { id: 'gh', title: 'Side Projects', client: 'github.com/zHannur0', years: 'ongoing', tile: '#FF8FA3', ink: '#111111',
-    description: 'Experiments, tools and things I build for fun.', href: 'https://github.com/zHannur0' },
+    description: 'Generates lessons, slides, videos and games for educators.', href: 'https://zerde.ai/' },
+  { id: 'fams', title: 'fams', client: 'Personal project', years: '', tile: '#E9D5FF', ink: '#111111',
+    description: 'Share a family subscription and split the bill: see who paid, remind the rest.', href: 'https://www.myfams.online/' },
+  { id: 'mynnanbir', title: 'Mynnanbir', client: 'Personal project', years: '', tile: '#00AFCA', ink: '#062B33',
+    description: 'A daily quiz in Kazakh. The rarer your answer, the more points it gets.', href: 'https://mynnanbir.online/' },
+  { id: 'edu', title: 'Edukey Code', client: 'Edukey', years: '', tile: '#FF4A00', ink: '#111111',
+    description: 'A landing page for a coding school that plays like a pixel game.', href: 'https://landing-edu.vercel.app/' },
+  { id: 'shaqyru', title: 'Shaqyru', client: 'Personal project', years: '', tile: '#7A4E2D', ink: '#FFF4E8',
+    description: 'An invitation site builder: photos, video, the date and the map on one page.' },
 ];
 
 // Contact section
