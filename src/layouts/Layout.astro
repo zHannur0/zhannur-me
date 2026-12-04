@@ -9,7 +9,19 @@ interface Props {
   scrollCue?: boolean;
 }
 const { title, description = site.description, scrollCue = false } = Astro.props;
-const pageTitle = title ? `${title} · ${site.name}` : site.title;
+const pageTitle = title ? `${title} · ${site.fullName}` : site.title;
+
+// Person schema so search engines can match the site to the full name
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.fullName,
+  alternateName: site.name,
+  jobTitle: 'Software Engineer',
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Almaty', addressCountry: 'KZ' },
+  sameAs: [site.github, site.telegram, site.linkedin].filter(Boolean),
+};
 ---
 
 <!doctype html>
@@ -32,8 +44,12 @@ const pageTitle = title ? `${title} · ${site.name}` : site.title;
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.fullName} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body class="min-h-screen bg-bg font-sans text-fg antialiased transition-colors">
+    <a href="#main" class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-[20px] bg-fg px-4 py-2.5 text-[14px] font-medium text-bg transition-transform focus:translate-y-0">Skip to content</a>
     <slot />
     <NavPill scrollCue={scrollCue} />
   </body>

@@ -35,7 +35,7 @@ const years = projects.map((p) => p.years).join(' ');
             href={p.href}
             target={p.href ? '_blank' : undefined}
             rel={p.href ? 'noopener noreferrer' : undefined}
-            class="cell group relative flex h-[300px] flex-col overflow-hidden p-5 outline-none transition-colors duration-300 hover:bg-(--tile) focus-visible:bg-(--tile)"
+            class="cell ring-inset group relative flex h-[300px] flex-col overflow-hidden p-5 transition-colors duration-300 hover:bg-(--tile) focus-visible:bg-(--tile)"
             style={{ '--tile': p.tile, '--ink': p.ink, '--s0': s0, '--s1': s1 }}
           >
             <div class="flex justify-between font-mono text-[12px] text-muted transition-colors duration-300 group-hover:text-(--ink)/70 group-focus-visible:text-(--ink)/70">

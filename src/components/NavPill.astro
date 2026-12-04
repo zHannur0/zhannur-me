@@ -28,7 +28,7 @@ const C = 2 * Math.PI * R;
 
   <div class:list={['flex h-[52px] items-center gap-1.5 rounded-[26px] p-1.5', pill]}>
     <!-- Progress mark: ring fills with page scroll -->
-    <a href="/" aria-label={`${site.name}, home`} class="relative grid size-10 shrink-0 place-items-center">
+    <a href="/" aria-hidden="true" tabindex="-1" class="relative grid size-10 shrink-0 place-items-center">
       <svg viewBox="0 0 40 40" class="absolute inset-0 -rotate-90" aria-hidden="true">
         <circle cx="20" cy="20" r={R} fill="none" stroke="var(--line)" stroke-width="2.4" />
         <circle id="nav-progress" cx="20" cy="20" r={R} fill="none" stroke="var(--fg)" stroke-width="2.4" stroke-dasharray={C} stroke-dashoffset={C} data-c={C} />
