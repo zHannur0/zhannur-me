@@ -7,7 +7,7 @@ export const site = {
   email: 'zhannurkhan04@gmail.com',
   github: 'https://github.com/zHannur0',
   telegram: 'https://t.me/arstmbk',
-  linkedin: '', // TODO: your LinkedIn profile URL
+  linkedin: 'https://www.linkedin.com/in/zhannurkhan-arystambek-400350246/',
   cv: '', // TODO: put your CV in public/ (e.g. public/cv.pdf) and set '/cv.pdf'
   location: 'Almaty, GMT+5',
 };
@@ -139,6 +139,3 @@ export const projects: Project[] = [
   { id: 'shaqyru', title: 'Shaqyru', client: 'Personal project', years: '', tile: '#7A4E2D', ink: '#FFF4E8',
     description: 'An invitation site builder: photos, video, the date and the map on one page.' },
 ];
-
-// Contact section
-export const contactFacts = ['reply within 24h', site.location, 'open to product work'];

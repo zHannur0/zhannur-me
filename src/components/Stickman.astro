@@ -1,0 +1,189 @@
+---
+// Stickman easter egg (Pencil board "Stickman", design/stickman/README.txt).
+// Desktop only, sticky in the left margin from "What I do" to the end of "Experience".
+// Lies at the very top, floats on a parachute while you scroll, stands when you stop,
+// and does 6-7 with +aura when clicked.
+import idleRaw from '../assets/stickman/idle.svg?raw';
+import standRaw from '../assets/stickman/stand.svg?raw';
+import chuteRaw from '../assets/stickman/chute.svg?raw';
+import sixSevenRaw from '../assets/stickman/67.svg?raw';
+
+// Recolour the Pencil export to the theme and drop its background rect.
+const SCALE = 0.65; // the Pencil poses are drawn big; this is the on-page size
+const prep = (svg: string, id: string) =>
+  svg
+    .replace(/<svg([^>]*?) width="([\d.]+)" height="([\d.]+)"/, (_, a, w, h) => `<svg${a} width="${+w * SCALE}" height="${+h * SCALE}"`)
+    .replace(/<rect transform="[^"]*" width="[^"]*" height="[^"]*" fill="#0a0a0a"\/>/, '')
+    .replaceAll('id="c1"', `id="sm-${id}"`)
+    .replaceAll('url(#c1)', `url(#sm-${id})`)
+    .replaceAll('fill="#f2f2f0"', 'fill="var(--fg)"')
+    .replaceAll('fill="#0a0a0a"', 'fill="var(--bg)"')
+    .replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+
+const poses = {
+  idle: prep(idleRaw, 'idle'),
+  stand: prep(standRaw, 'stand'),
+  chute: prep(chuteRaw, 'chute'),
+  dance: prep(sixSevenRaw, 'dance'),
+};
+---
+
+<div class="pointer-events-none absolute inset-y-0 left-10 z-10 hidden w-[165px] pt-[57px] xl:block">
+  <div class="sticky top-[57px]" data-sm-sticky>
+    <button type="button" data-stickman data-pose="idle" aria-label="Click the stickman for +aura" class="sm pointer-events-auto relative block h-[170px] w-[165px] cursor-pointer text-left">
+      <span class="sm-pose sm-idle" set:html={poses.idle} />
+      <span class="sm-pose sm-stand" set:html={poses.stand} />
+      <span class="sm-pose sm-chute" set:html={poses.chute} />
+      <span class="sm-pose sm-dance" set:html={poses.dance} />
+
+      <span class="sm-chip absolute flex items-center gap-1.5 whitespace-nowrap rounded-[14px] px-2 py-1 font-mono text-[11px]">
+        <span data-sm-label>click me</span>
+        <svg viewBox="0 0 24 24" class="sm-arrow size-3 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
+      </span>
+    </button>
+  </div>
+</div>
+
+<style>
+  /* Stage is 165 × 170 (poses at 0.65 scale); every pose stands on the bottom edge. */
+  .sm-pose { position: absolute; bottom: 0; display: none; line-height: 0; }
+  .sm-idle { left: 0; }
+  .sm-stand { left: 13px; }          /* body centre ≈ 41px */
+  .sm-dance { left: -6px; }
+  .sm-chute { left: -13px; transform-origin: 50% 0; }
+  .sm[data-pose='idle'] .sm-idle,
+  .sm[data-pose='stand'] .sm-stand,
+  .sm[data-pose='chute'] .sm-chute,
+  .sm[data-pose='dance'] .sm-dance { display: block; }
+  .sm[data-pose='dance'][data-flip] .sm-dance :global(svg) { transform: scaleX(-1); }
+
+  .sm-chip {
+    background: var(--pill);
+    color: var(--fg);
+    outline: 1px solid var(--line);
+    outline-offset: -0.5px;
+    animation: sm-bob 2.4s ease-in-out infinite;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .sm[data-pose='idle'] .sm-chip { left: 48px; top: 63px; }
+  .sm[data-pose='stand'] .sm-chip { left: 2px; top: 24px; }
+  .sm[data-say] .sm-arrow { display: none; }
+  .sm[data-pose='chute'] .sm-chip,
+  .sm[data-pose='dance'] .sm-chip { opacity: 0; }
+
+  .sm[data-pose='chute'] .sm-chute { animation: sm-sway 1.6s ease-in-out infinite; }
+
+  :global(.sm-aura) {
+    position: absolute;
+    pointer-events: none;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--live);
+    white-space: nowrap;
+    animation: sm-float 0.9s ease-out forwards;
+  }
+
+  @keyframes sm-bob { 50% { translate: 0 -4px; } }
+  @keyframes sm-sway { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+  @keyframes sm-float { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -30px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sm-chip, .sm[data-pose='chute'] .sm-chute { animation: none; }
+    :global(.sm-aura) { animation-name: sm-fade; }
+    @keyframes sm-fade { from { opacity: 1; } to { opacity: 0; } }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-stickman]');
+  const rail = btn?.closest<HTMLElement>('[data-stickman-range]');
+  if (btn && rail) {
+    let scrolling = false;
+    let dancing = false;
+    let scrollTimer: number | undefined;
+    let calmTimer: number | undefined;
+    let flipTimer: number | undefined;
+
+    const sticky = btn.closest<HTMLElement>('[data-sm-sticky]')!;
+    // He only lies down before the range starts sticking (the very top of "What I do").
+    const atTop = () => rail.getBoundingClientRect().top >= -2;
+    // The parachute only opens while he is pinned to the viewport, not while the page
+    // is still carrying him in from above (top) or below (end of "Experience").
+    const pinned = () => Math.abs(sticky.getBoundingClientRect().top - parseFloat(getComputedStyle(sticky).top)) < 2;
+
+    const render = () => {
+      const pose = dancing ? 'dance' : atTop() ? 'idle' : scrolling && pinned() ? 'chute' : 'stand';
+      btn.dataset.pose = pose;
+      if (pose !== 'idle' && btn.dataset.say !== undefined) { label.textContent = 'click me'; delete btn.dataset.say; }
+    };
+
+    addEventListener('scroll', () => {
+      if (!dancing) { scrolling = true; render(); }
+      clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => { scrolling = false; render(); }, 180);
+    }, { passive: true });
+
+    const spawnAura = () => {
+      const el = document.createElement('span');
+      el.className = 'sm-aura';
+      el.textContent = '+aura';
+      el.style.fontSize = Math.random() < 0.5 ? '10px' : '12px';
+      el.style.left = `${Math.round(-20 + Math.random() * 140)}px`;
+      el.style.top = `${Math.round(30 + Math.random() * 120)}px`;
+      btn.append(el);
+      el.addEventListener('animationend', () => el.remove());
+    };
+
+    // Lying down he does not dance: he just talks back.
+    const label = btn.querySelector<HTMLElement>('[data-sm-label]')!;
+    const phrases = [
+      'i do not care',
+      '5 more minutes',
+      'busy. lying down.',
+      'scroll first, then we talk',
+      'wake me up when it ships',
+      'still not getting up',
+      '67 clicks bring you happiness',
+      'that was not 67',
+      'my elbow is fine, thanks',
+      'zzz',
+    ];
+    let lyingClicks = 0;
+    let sayTimer: number | undefined;
+    const say = (text: string) => {
+      label.textContent = text;
+      btn.dataset.say = '';
+      clearTimeout(sayTimer);
+      sayTimer = window.setTimeout(() => {
+        label.textContent = 'click me';
+        delete btn.dataset.say;
+      }, 2200);
+    };
+
+    btn.addEventListener('click', () => {
+      if (btn.dataset.pose === 'idle') {
+        lyingClicks++;
+        say(lyingClicks === 67 ? '67! happiness unlocked' : phrases[(lyingClicks - 1) % phrases.length]);
+        return;
+      }
+      spawnAura();
+      clearTimeout(calmTimer);
+      if (!dancing) {
+        dancing = true;
+        scrolling = false;
+        delete btn.dataset.flip;
+        // 6-7: swap hands every ~180ms
+        flipTimer = window.setInterval(() => btn.toggleAttribute('data-flip'), 180);
+      }
+      render();
+      calmTimer = window.setTimeout(() => {
+        dancing = false;
+        clearInterval(flipTimer);
+        delete btn.dataset.flip;
+        render();
+      }, 2000);
+    });
+
+    render();
+  }
+</script>

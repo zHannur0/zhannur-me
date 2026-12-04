@@ -5,6 +5,7 @@ import About from '../components/react/About';
 import WhatIDo from '../components/WhatIDo.astro';
 import Experience from '../components/Experience.astro';
 import Projects from '../components/Projects.astro';
+import Stickman from '../components/Stickman.astro';
 import Contact from '../components/Contact.astro';
 ---
 
@@ -12,8 +13,11 @@ import Contact from '../components/Contact.astro';
   <main id="main">
     <Hero client:load />
     <About client:visible />
-    <WhatIDo />
-    <Experience />
+    <div class="relative" data-stickman-range>
+      <Stickman />
+      <WhatIDo />
+      <Experience />
+    </div>
     <Projects />
     <Contact />
   </main>

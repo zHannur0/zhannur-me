@@ -1,5 +1,5 @@
 ---
-import { site, contactFacts } from '../data/site';
+import { site } from '../data/site';
 
 const side = 'px-6 md:px-[clamp(24px,5.5vw,80px)]';
 const channels = [
@@ -37,14 +37,6 @@ const icons: Record<string, string> = {
       <span data-copy-label aria-live="polite">Copy email</span>
     </button>
   </div>
-
-  <ul class="flex flex-col font-mono text-[11px] leading-[1.8] text-live md:flex-row md:text-[13px]">
-    {contactFacts.map((f, i) => (
-      <li>
-        {i > 0 && <span class="hidden whitespace-pre md:inline" aria-hidden="true">{'   ·   '}</span>}✓ {f}
-      </li>
-    ))}
-  </ul>
 
   <ul class="grid grid-cols-1 border-t border-line md:grid-cols-3 md:border-l">
     {channels.map((c) => {
