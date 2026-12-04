@@ -19,7 +19,8 @@ export default function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
   const line2Opacity = useTransform(scrollYProgress, [0.08, STEPS[1]], [0, 1]);
-  const line2Mix = useTransform(scrollYProgress, [STEPS[1], STEPS[2]], ['0%', '100%']);
+  // Grey → full colour as a crossfade of two stacked copies: opacity only, so no repaint per frame.
+  const line2Full = useTransform(scrollYProgress, [STEPS[1], STEPS[2]], [0, 1]);
   // Line 1 starts vertically centred alone, then the two-line block re-centres.
   const blockY = useTransform(scrollYProgress, [0.08, STEPS[1]], ['0.5em', '0em']);
 
@@ -32,23 +33,17 @@ export default function Hero() {
         <div className="pointer-events-none relative z-10 flex h-full items-center justify-center px-6">
           <motion.h1
             style={reduce ? undefined : { y: blockY }}
-            className="text-center font-normal text-[42px] leading-[44px] tracking-[-1.6px] md:text-[clamp(56px,7.2vw,104px)] md:leading-[1.05] md:tracking-[-0.038em]"
+            className="will-change-transform text-center font-normal text-[42px] leading-[44px] tracking-[-1.6px] md:text-[clamp(56px,7.2vw,104px)] md:leading-[1.05] md:tracking-[-0.038em]"
           >
             <span className="block md:whitespace-nowrap">{hero.line1}</span>
-            <motion.span
-              className="mt-1.5 block md:mt-0 md:whitespace-nowrap"
-              style={
-                reduce
-                  ? undefined
-                  : ({
-                      opacity: line2Opacity,
-                      '--mix': line2Mix,
-                      color: 'color-mix(in srgb, var(--fg) var(--mix), var(--muted))',
-                    } as any)
-              }
-            >
-              {hero.line2}
-            </motion.span>
+            {reduce ? (
+              <span className="mt-1.5 block md:mt-0 md:whitespace-nowrap">{hero.line2}</span>
+            ) : (
+              <motion.span className="relative mt-1.5 block will-change-[opacity] md:mt-0 md:whitespace-nowrap" style={{ opacity: line2Opacity }}>
+                <span className="text-muted">{hero.line2}</span>
+                <motion.span aria-hidden className="absolute inset-0 will-change-[opacity]" style={{ opacity: line2Full }}>{hero.line2}</motion.span>
+              </motion.span>
+            )}
           </motion.h1>
         </div>
       </div>
@@ -140,7 +135,7 @@ function SnapshotCard({ c, base, progress, reduce }: { c: Card; base: number } &
 
   return (
     <motion.div
-      className="snap-wrap absolute hover:z-20"
+      className="snap-wrap absolute will-change-transform hover:z-20"
       style={{
         left: u(c.x), top: u(c.y), width: u(c.w),
         rotate: c.rot,

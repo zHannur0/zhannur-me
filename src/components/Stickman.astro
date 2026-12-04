@@ -2,11 +2,12 @@
 // Stickman easter egg (Pencil board "Stickman", design/stickman/README.txt).
 // Desktop only, sticky in the left margin from "What I do" to the end of "Experience".
 // Lies at the very top, floats on a parachute while you scroll, stands when you stop,
-// and does 6-7 with +aura when clicked.
+// and does 6-7 with +aura when clicked. Hover: "deal with it" shades drop onto his face.
 import idleRaw from '../assets/stickman/idle.svg?raw';
 import standRaw from '../assets/stickman/stand.svg?raw';
 import chuteRaw from '../assets/stickman/chute.svg?raw';
 import sixSevenRaw from '../assets/stickman/67.svg?raw';
+import shadesRaw from '../assets/stickman/shades.svg?raw';
 
 // Recolour the Pencil export to the theme and drop its background rect.
 const SCALE = 0.65; // the Pencil poses are drawn big; this is the on-page size
@@ -14,8 +15,9 @@ const prep = (svg: string, id: string) =>
   svg
     .replace(/<svg([^>]*?) width="([\d.]+)" height="([\d.]+)"/, (_, a, w, h) => `<svg${a} width="${+w * SCALE}" height="${+h * SCALE}"`)
     .replace(/<rect transform="[^"]*" width="[^"]*" height="[^"]*" fill="#0a0a0a"\/>/, '')
-    .replaceAll('id="c1"', `id="sm-${id}"`)
-    .replaceAll('url(#c1)', `url(#sm-${id})`)
+    // every inline copy needs its own clip/mask ids
+    .replace(/id="([^"]+)"/g, `id="sm-${id}-$1"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#sm-${id}-$1)`)
     .replaceAll('fill="#f2f2f0"', 'fill="var(--fg)"')
     .replaceAll('fill="#0a0a0a"', 'fill="var(--bg)"')
     .replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
@@ -26,15 +28,17 @@ const poses = {
   chute: prep(chuteRaw, 'chute'),
   dance: prep(sixSevenRaw, 'dance'),
 };
+// Shades overlay (60 × 15 in Pencil); one copy per pose that can wear them.
+const shades = (id: string) => prep(shadesRaw, `shades-${id}`);
 ---
 
 <div class="pointer-events-none absolute inset-y-0 left-10 z-10 hidden w-[165px] pt-[57px] xl:block">
   <div class="sticky top-[57px]" data-sm-sticky>
     <button type="button" data-stickman data-pose="idle" aria-label="Click the stickman for +aura" class="sm pointer-events-auto relative block h-[170px] w-[165px] cursor-pointer text-left">
-      <span class="sm-pose sm-idle" set:html={poses.idle} />
-      <span class="sm-pose sm-stand" set:html={poses.stand} />
+      <span class="sm-pose sm-idle"><Fragment set:html={poses.idle} /><span class="sm-shades" set:html={shades('idle')} /></span>
+      <span class="sm-pose sm-stand"><Fragment set:html={poses.stand} /><span class="sm-shades" set:html={shades('stand')} /></span>
       <span class="sm-pose sm-chute" set:html={poses.chute} />
-      <span class="sm-pose sm-dance" set:html={poses.dance} />
+      <span class="sm-pose sm-dance"><Fragment set:html={poses.dance} /><span class="sm-shades" set:html={shades('dance')} /></span>
 
       <span class="sm-chip absolute flex items-center gap-1.5 whitespace-nowrap rounded-[14px] px-2 py-1 font-mono text-[11px]">
         <span data-sm-label>click me</span>
@@ -55,7 +59,27 @@ const poses = {
   .sm[data-pose='stand'] .sm-stand,
   .sm[data-pose='chute'] .sm-chute,
   .sm[data-pose='dance'] .sm-dance { display: block; }
-  .sm[data-pose='dance'][data-flip] .sm-dance :global(svg) { transform: scaleX(-1); }
+  .sm[data-pose='dance'][data-flip] .sm-dance { transform: scaleX(-1); }
+
+  /* "Deal with it": offsets from Pencil × 0.65 (lying 180.84,14.57 tilted with his head · standing 18,19 · 67 46,20) */
+  .sm-shades {
+    position: absolute;
+    line-height: 0;
+    opacity: 0;
+    translate: 0 -26px;
+    transition: translate 0.2s ease-in, opacity 0.2s ease-in;
+  }
+  .sm-idle .sm-shades { left: 117.55px; top: 9.47px; rotate: 20.23deg; transform-origin: 0 0; } /* Pencil -20.23°, its sign is flipped vs CSS */
+  .sm-stand .sm-shades { left: 11.7px; top: 12.35px; }
+  .sm-dance .sm-shades { left: 29.9px; top: 13px; }
+  @media (hover: hover) {
+    .sm:hover:not([data-pose='chute']) .sm-shades {
+      opacity: 1;
+      translate: 0 0;
+      /* drop onto the face in 4 choppy steps */
+      transition: translate 0.3s steps(4, end), opacity 0s;
+    }
+  }
 
   .sm-chip {
     background: var(--pill);
@@ -117,8 +141,15 @@ const poses = {
       if (pose !== 'idle' && btn.dataset.say !== undefined) { label.textContent = 'click me'; delete btn.dataset.say; }
     };
 
+    // Only track scrolling while his range is near the screen, and at most once per frame,
+    // so he never costs anything during the hero animation.
+    let near = false;
+    let queued = false;
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) render(); }, { rootMargin: '200px 0px' }).observe(rail);
     addEventListener('scroll', () => {
-      if (!dancing) { scrolling = true; render(); }
+      if (!near) return;
+      if (!dancing) scrolling = true;
+      if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; render(); }); }
       clearTimeout(scrollTimer);
       scrollTimer = window.setTimeout(() => { scrolling = false; render(); }, 180);
     }, { passive: true });
