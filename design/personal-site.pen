@@ -24771,6 +24771,2050 @@
               }
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "ixdR7",
+          "x": 0,
+          "y": 11728,
+          "name": "Home / Desktop / Contact / Dark",
+          "theme": {
+            "mode": "dark"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 1000,
+          "fill": "$bg",
+          "layout": "vertical",
+          "gap": 56,
+          "padding": [
+            120,
+            80,
+            0,
+            80
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "YXOya",
+              "name": "Contact Head",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 20,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "yf0ON",
+                  "name": "Kicker",
+                  "fill": "$muted",
+                  "content": "05 — CONTACT",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "Agwx4",
+                  "name": "Contact Title",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "qxMU3",
+                      "name": "Title Line 1",
+                      "fill": "$text",
+                      "content": "Got a product to sell?",
+                      "lineHeight": 1.02,
+                      "fontFamily": "$font-sans",
+                      "fontSize": 96,
+                      "fontWeight": "normal",
+                      "letterSpacing": -4
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jXyIY",
+                      "name": "Title Row 2",
+                      "gap": 18,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wonQg",
+                          "name": "Title Line 2",
+                          "fill": "$muted",
+                          "content": "Let’s ship it.",
+                          "lineHeight": 1.02,
+                          "fontFamily": "$font-sans",
+                          "fontSize": 96,
+                          "fontWeight": "normal",
+                          "letterSpacing": -4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "bTMYA",
+                          "name": "Cursor",
+                          "fill": "$accent",
+                          "width": 12,
+                          "height": 80
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DBZ3z",
+              "name": "Email Block",
+              "gap": 24,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ursep",
+                  "name": "Email Link",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "SQKv9",
+                      "name": "Email",
+                      "fill": "$text",
+                      "content": "zhannurkhan04@gmail.com",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 40,
+                      "fontWeight": "normal",
+                      "letterSpacing": -1.4
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "DO4h1",
+                      "name": "Email Underline",
+                      "fill": "$accent",
+                      "width": "fill_container",
+                      "height": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "sXQia",
+                  "name": "Copy Button",
+                  "fill": "$pill",
+                  "cornerRadius": 18,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 8,
+                  "padding": [
+                    8,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Dryab",
+                      "name": "Copy Icon",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "copy",
+                      "library": "lucide",
+                      "fill": "$text"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Vh2tf",
+                      "name": "Copy Label",
+                      "fill": "$text",
+                      "content": "Copy email",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "CEkc4",
+              "name": "Deploy Line",
+              "fill": "$accent",
+              "content": "✓ reply within 24h   ·   ✓ Almaty, GMT+5   ·   ✓ open to product work",
+              "lineHeight": 1.8,
+              "fontFamily": "$font-mono",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "TKxHR",
+              "name": "Contact Grid",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1,
+                "left": 1
+              },
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "RGEOA",
+                  "name": "Contact Gmail",
+                  "width": "fill_container",
+                  "height": 150,
+                  "fill": "$text",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "right": 1,
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "padding": 22,
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "dQWyg",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "tMn81",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "LYoS8",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "mail",
+                              "library": "lucide",
+                              "fill": "$bg"
+                            },
+                            {
+                              "type": "text",
+                              "id": "G9ESr",
+                              "name": "Contact Label",
+                              "fill": "$bg",
+                              "content": "Gmail",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 20,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "YuiSj",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$bg"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "u9Y4eN",
+                      "name": "Contact Sub",
+                      "fill": "$bg",
+                      "content": "zhannurkhan04@gmail.com",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "rrPHE",
+                      "layoutPosition": "absolute",
+                      "x": 300,
+                      "y": 84,
+                      "name": "Cursor Pointer",
+                      "width": 22,
+                      "height": 22,
+                      "icon": "mouse-pointer-2",
+                      "library": "lucide",
+                      "fill": "$bg"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "z9dHJ",
+                  "name": "Contact LinkedIn",
+                  "width": "fill_container",
+                  "height": 150,
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "right": 1,
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "padding": 22,
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "SEgnF",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "jMYmG",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "HWXrX",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "linkedin",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "XVotq",
+                              "name": "Contact Label",
+                              "fill": "$text",
+                              "content": "LinkedIn",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 20,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "fFuj4",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "x1AbqB",
+                      "name": "Contact Sub",
+                      "fill": "$muted",
+                      "content": "Connect on LinkedIn",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "aoBtg",
+                  "name": "Contact Telegram",
+                  "width": "fill_container",
+                  "height": 150,
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "right": 1,
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "padding": 22,
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "HdLuM",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "n1rVM",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "MrjdN",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "send",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "gm0NL",
+                              "name": "Contact Label",
+                              "fill": "$text",
+                              "content": "Telegram",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 20,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "HzYcB",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "t75EJ",
+                      "name": "Contact Sub",
+                      "fill": "$muted",
+                      "content": "Message on Telegram",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "CRnjM",
+              "name": "Footer",
+              "width": "fill_container",
+              "padding": [
+                24,
+                0,
+                0,
+                0
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "i2O2sg",
+                  "name": "Copyright",
+                  "fill": "$muted",
+                  "content": "© 2026 Zhannurkhan Arystambek",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "Gvc5h",
+                  "name": "Footer Links",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "k3JIdh",
+                      "name": "Footer GitHub",
+                      "fill": "$muted",
+                      "content": "GitHub",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "i3zDM",
+                      "name": "Footer Download CV",
+                      "fill": "$muted",
+                      "content": "Download CV",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lGcEF",
+                      "name": "Footer Back to top ↑",
+                      "fill": "$muted",
+                      "content": "Back to top ↑",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "TVyf0",
+              "type": "ref",
+              "ref": "m5bmW5",
+              "name": "Nav Pill",
+              "layoutPosition": "absolute",
+              "x": 467,
+              "y": 924,
+              "descendants": {
+                "IP6Nh": {
+                  "sweepAngle": -359.9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "WYkTt",
+          "x": 1540,
+          "y": 11728,
+          "name": "Home / Desktop / Contact / Light",
+          "theme": {
+            "mode": "light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 1000,
+          "fill": "$bg",
+          "layout": "vertical",
+          "gap": 56,
+          "padding": [
+            120,
+            80,
+            0,
+            80
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "s0joYq",
+              "name": "Contact Head",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 20,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "DyZ4k",
+                  "name": "Kicker",
+                  "fill": "$muted",
+                  "content": "05 — CONTACT",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "VocqY",
+                  "name": "Contact Title",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "oPbM4",
+                      "name": "Title Line 1",
+                      "fill": "$text",
+                      "content": "Got a product to sell?",
+                      "lineHeight": 1.02,
+                      "fontFamily": "$font-sans",
+                      "fontSize": 96,
+                      "fontWeight": "normal",
+                      "letterSpacing": -4
+                    },
+                    {
+                      "type": "frame",
+                      "id": "febSH",
+                      "name": "Title Row 2",
+                      "gap": 18,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "H5gIew",
+                          "name": "Title Line 2",
+                          "fill": "$muted",
+                          "content": "Let’s ship it.",
+                          "lineHeight": 1.02,
+                          "fontFamily": "$font-sans",
+                          "fontSize": 96,
+                          "fontWeight": "normal",
+                          "letterSpacing": -4
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "YHzgE",
+                          "name": "Cursor",
+                          "fill": "$accent",
+                          "width": 12,
+                          "height": 80
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "os4xu",
+              "name": "Email Block",
+              "gap": 24,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "RnAN1",
+                  "name": "Email Link",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "n4REzH",
+                      "name": "Email",
+                      "fill": "$text",
+                      "content": "zhannurkhan04@gmail.com",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 40,
+                      "fontWeight": "normal",
+                      "letterSpacing": -1.4
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "xIKev",
+                      "name": "Email Underline",
+                      "fill": "$accent",
+                      "width": "fill_container",
+                      "height": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "w1m6WH",
+                  "name": "Copy Button",
+                  "fill": "$pill",
+                  "cornerRadius": 18,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 8,
+                  "padding": [
+                    8,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ssafG",
+                      "name": "Copy Icon",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "copy",
+                      "library": "lucide",
+                      "fill": "$text"
+                    },
+                    {
+                      "type": "text",
+                      "id": "r0R8zM",
+                      "name": "Copy Label",
+                      "fill": "$text",
+                      "content": "Copy email",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "G5fgv",
+              "name": "Deploy Line",
+              "fill": "$accent",
+              "content": "✓ reply within 24h   ·   ✓ Almaty, GMT+5   ·   ✓ open to product work",
+              "lineHeight": 1.8,
+              "fontFamily": "$font-mono",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "k5Bnu",
+              "name": "Contact Grid",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1,
+                "left": 1
+              },
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "SH4gb",
+                  "name": "Contact Gmail",
+                  "width": "fill_container",
+                  "height": 150,
+                  "fill": "$text",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "right": 1,
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "padding": 22,
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "b8TzN",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "R72wtt",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "NuZbz",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "mail",
+                              "library": "lucide",
+                              "fill": "$bg"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Ak0fS",
+                              "name": "Contact Label",
+                              "fill": "$bg",
+                              "content": "Gmail",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 20,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "MjmeD",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$bg"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "G5yiL",
+                      "name": "Contact Sub",
+                      "fill": "$bg",
+                      "content": "zhannurkhan04@gmail.com",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "Iqbc5",
+                      "layoutPosition": "absolute",
+                      "x": 300,
+                      "y": 84,
+                      "name": "Cursor Pointer",
+                      "width": 22,
+                      "height": 22,
+                      "icon": "mouse-pointer-2",
+                      "library": "lucide",
+                      "fill": "$bg"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Zest8",
+                  "name": "Contact LinkedIn",
+                  "width": "fill_container",
+                  "height": 150,
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "right": 1,
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "padding": 22,
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "o2Ap5",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ixSuC",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "t2X2HL",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "linkedin",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "F3rSu",
+                              "name": "Contact Label",
+                              "fill": "$text",
+                              "content": "LinkedIn",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 20,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "bGVjO",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZWJrk",
+                      "name": "Contact Sub",
+                      "fill": "$muted",
+                      "content": "Connect on LinkedIn",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "AyjpP",
+                  "name": "Contact Telegram",
+                  "width": "fill_container",
+                  "height": 150,
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "right": 1,
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "padding": 22,
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "PTo3v",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "o5BuW",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "GWMlN",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "send",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "sE7so",
+                              "name": "Contact Label",
+                              "fill": "$text",
+                              "content": "Telegram",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 20,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "PyLJC",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "Rgr1v",
+                      "name": "Contact Sub",
+                      "fill": "$muted",
+                      "content": "Message on Telegram",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "au8Nk",
+              "name": "Footer",
+              "width": "fill_container",
+              "padding": [
+                24,
+                0,
+                0,
+                0
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "mtrzV",
+                  "name": "Copyright",
+                  "fill": "$muted",
+                  "content": "© 2026 Zhannurkhan Arystambek",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "HxBqe",
+                  "name": "Footer Links",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "sixqp",
+                      "name": "Footer GitHub",
+                      "fill": "$muted",
+                      "content": "GitHub",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "b9YzLI",
+                      "name": "Footer Download CV",
+                      "fill": "$muted",
+                      "content": "Download CV",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "e1afK",
+                      "name": "Footer Back to top ↑",
+                      "fill": "$muted",
+                      "content": "Back to top ↑",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "y5FOdi",
+              "type": "ref",
+              "ref": "m5bmW5",
+              "name": "Nav Pill",
+              "layoutPosition": "absolute",
+              "x": 467,
+              "y": 924,
+              "descendants": {
+                "IP6Nh": {
+                  "sweepAngle": -359.9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "d5FIGs",
+          "x": 3080,
+          "y": 11728,
+          "name": "Home / Mobile / Contact / Dark",
+          "theme": {
+            "mode": "dark"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 878,
+          "fill": "$bg",
+          "layout": "vertical",
+          "gap": 36,
+          "padding": [
+            72,
+            24,
+            120,
+            24
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "pquK0",
+              "name": "Contact Head",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "nzfW3",
+                  "name": "Kicker",
+                  "fill": "$muted",
+                  "content": "05 — CONTACT",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "WBl23",
+                  "name": "Contact Title",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "m2HEB3",
+                      "name": "Title Line 1",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": 342,
+                      "content": "Got a product to sell?",
+                      "lineHeight": 1.02,
+                      "fontFamily": "$font-sans",
+                      "fontSize": 40,
+                      "fontWeight": "normal",
+                      "letterSpacing": -1.6
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QMGeU",
+                      "name": "Title Row 2",
+                      "gap": 8,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "snc0h",
+                          "name": "Title Line 2",
+                          "fill": "$muted",
+                          "content": "Let’s ship it.",
+                          "lineHeight": 1.02,
+                          "fontFamily": "$font-sans",
+                          "fontSize": 40,
+                          "fontWeight": "normal",
+                          "letterSpacing": -1.6
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "phsSk",
+                          "name": "Cursor",
+                          "fill": "$accent",
+                          "width": 6,
+                          "height": 34
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "z7Uel",
+              "name": "Email Block",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Fsvo0",
+                  "name": "Email Link",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "QCmwS",
+                      "name": "Email",
+                      "fill": "$text",
+                      "content": "zhannurkhan04@gmail.com",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 22,
+                      "fontWeight": "normal",
+                      "letterSpacing": -0.6
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "JWBQo",
+                      "name": "Email Underline",
+                      "fill": "$accent",
+                      "width": "fill_container",
+                      "height": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "cXAfn",
+                  "name": "Copy Button",
+                  "fill": "$pill",
+                  "cornerRadius": 18,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 8,
+                  "padding": [
+                    8,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "GycUA",
+                      "name": "Copy Icon",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "copy",
+                      "library": "lucide",
+                      "fill": "$text"
+                    },
+                    {
+                      "type": "text",
+                      "id": "M4ecE",
+                      "name": "Copy Label",
+                      "fill": "$text",
+                      "content": "Copy email",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "urOUn",
+              "name": "Deploy Line",
+              "fill": "$accent",
+              "content": "✓ reply within 24h\n✓ Almaty, GMT+5\n✓ open to product work",
+              "lineHeight": 1.8,
+              "fontFamily": "$font-mono",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "HUncS",
+              "name": "Contact Grid",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "H0Zdao",
+                  "name": "Contact Gmail",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 18,
+                  "padding": [
+                    18,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zHyyP",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ZcwHg",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "ZcwuF",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "mail",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "imS0e",
+                              "name": "Contact Label",
+                              "fill": "$text",
+                              "content": "Gmail",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "kk43B",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "qM7gj",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Contact Sub",
+                      "enabled": false,
+                      "fill": "$muted",
+                      "content": "zhannurkhan04@gmail.com",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "M28E0",
+                  "name": "Contact LinkedIn",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 18,
+                  "padding": [
+                    18,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "CEBSz",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "XhXRN",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "hqCNd",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "linkedin",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "cks2k",
+                              "name": "Contact Label",
+                              "fill": "$text",
+                              "content": "LinkedIn",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "FmVGM",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "MN9pV",
+                      "name": "Contact Sub",
+                      "fill": "$muted",
+                      "content": "Connect on LinkedIn",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "B2VtSI",
+                  "name": "Contact Telegram",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 18,
+                  "padding": [
+                    18,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aZ1Qg",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "FF3rP",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "r5vVi",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "send",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "cYe7G",
+                              "name": "Contact Label",
+                              "fill": "$text",
+                              "content": "Telegram",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "tAfNa",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "zHteS",
+                      "name": "Contact Sub",
+                      "fill": "$muted",
+                      "content": "Message on Telegram",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "NngON",
+              "name": "Footer",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 10,
+              "padding": [
+                8,
+                0,
+                0,
+                0
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "VcCo3",
+                  "name": "Copyright",
+                  "fill": "$muted",
+                  "content": "© 2026 Zhannurkhan Arystambek",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "CiyyJ",
+                  "name": "Footer Links",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "CVK8w",
+                      "name": "Footer GitHub",
+                      "fill": "$muted",
+                      "content": "GitHub",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "qcMrc",
+                      "name": "Footer Download CV",
+                      "fill": "$muted",
+                      "content": "Download CV",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "uIF5F",
+                      "name": "Footer Back to top ↑",
+                      "fill": "$muted",
+                      "content": "Back to top ↑",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ujRwz",
+              "type": "ref",
+              "ref": "drT0s",
+              "name": "Nav Pill Mobile",
+              "layoutPosition": "absolute",
+              "x": 24,
+              "y": 806,
+              "descendants": {
+                "bfC2b": {
+                  "sweepAngle": -359.9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "rW6H9",
+          "x": 3570,
+          "y": 11728,
+          "name": "Home / Mobile / Contact / Light",
+          "theme": {
+            "mode": "light"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 878,
+          "fill": "$bg",
+          "layout": "vertical",
+          "gap": 36,
+          "padding": [
+            72,
+            24,
+            120,
+            24
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "iCKLv",
+              "name": "Contact Head",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "n9ujfE",
+                  "name": "Kicker",
+                  "fill": "$muted",
+                  "content": "05 — CONTACT",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "NP1NO",
+                  "name": "Contact Title",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "VcuRg",
+                      "name": "Title Line 1",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": 342,
+                      "content": "Got a product to sell?",
+                      "lineHeight": 1.02,
+                      "fontFamily": "$font-sans",
+                      "fontSize": 40,
+                      "fontWeight": "normal",
+                      "letterSpacing": -1.6
+                    },
+                    {
+                      "type": "frame",
+                      "id": "r5e6v",
+                      "name": "Title Row 2",
+                      "gap": 8,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "xcYhz",
+                          "name": "Title Line 2",
+                          "fill": "$muted",
+                          "content": "Let’s ship it.",
+                          "lineHeight": 1.02,
+                          "fontFamily": "$font-sans",
+                          "fontSize": 40,
+                          "fontWeight": "normal",
+                          "letterSpacing": -1.6
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "OyuxX",
+                          "name": "Cursor",
+                          "fill": "$accent",
+                          "width": 6,
+                          "height": 34
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "q5Aaw",
+              "name": "Email Block",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Gc2gs",
+                  "name": "Email Link",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "g36C5l",
+                      "name": "Email",
+                      "fill": "$text",
+                      "content": "zhannurkhan04@gmail.com",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 22,
+                      "fontWeight": "normal",
+                      "letterSpacing": -0.6
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "k1Ttw",
+                      "name": "Email Underline",
+                      "fill": "$accent",
+                      "width": "fill_container",
+                      "height": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "i3wgK4",
+                  "name": "Copy Button",
+                  "fill": "$pill",
+                  "cornerRadius": 18,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 8,
+                  "padding": [
+                    8,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "cmOb7",
+                      "name": "Copy Icon",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "copy",
+                      "library": "lucide",
+                      "fill": "$text"
+                    },
+                    {
+                      "type": "text",
+                      "id": "gdvyF",
+                      "name": "Copy Label",
+                      "fill": "$text",
+                      "content": "Copy email",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "NxDOG",
+              "name": "Deploy Line",
+              "fill": "$accent",
+              "content": "✓ reply within 24h\n✓ Almaty, GMT+5\n✓ open to product work",
+              "lineHeight": 1.8,
+              "fontFamily": "$font-mono",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "VDLZQ",
+              "name": "Contact Grid",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ghlJj",
+                  "name": "Contact Gmail",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 18,
+                  "padding": [
+                    18,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "EVDW9",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "CKKZN",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "omlUw",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "mail",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "s1A9XU",
+                              "name": "Contact Label",
+                              "fill": "$text",
+                              "content": "Gmail",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "nNfnF",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "UROhO",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Contact Sub",
+                      "enabled": false,
+                      "fill": "$muted",
+                      "content": "zhannurkhan04@gmail.com",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "iey51",
+                  "name": "Contact LinkedIn",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 18,
+                  "padding": [
+                    18,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "SMxJA",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "B5F8mX",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "c5YsYF",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "linkedin",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "KcAZ7",
+                              "name": "Contact Label",
+                              "fill": "$text",
+                              "content": "LinkedIn",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "sc8QE",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "El0qd",
+                      "name": "Contact Sub",
+                      "fill": "$muted",
+                      "content": "Connect on LinkedIn",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zaPWv",
+                  "name": "Contact Telegram",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 18,
+                  "padding": [
+                    18,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MbhoR",
+                      "name": "Contact Top",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "pdMZQ",
+                          "name": "Contact Label Group",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "usifk",
+                              "name": "Contact Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "send",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "GnmeM",
+                              "name": "Contact Label",
+                              "fill": "$text",
+                              "content": "Telegram",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "IINHH",
+                          "name": "Contact Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "jTtRq",
+                      "name": "Contact Sub",
+                      "fill": "$muted",
+                      "content": "Message on Telegram",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lu9st",
+              "name": "Footer",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 10,
+              "padding": [
+                8,
+                0,
+                0,
+                0
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "N9V2OG",
+                  "name": "Copyright",
+                  "fill": "$muted",
+                  "content": "© 2026 Zhannurkhan Arystambek",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "UT4BD",
+                  "name": "Footer Links",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "YfKyZ",
+                      "name": "Footer GitHub",
+                      "fill": "$muted",
+                      "content": "GitHub",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "DuFUc",
+                      "name": "Footer Download CV",
+                      "fill": "$muted",
+                      "content": "Download CV",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "t45WT",
+                      "name": "Footer Back to top ↑",
+                      "fill": "$muted",
+                      "content": "Back to top ↑",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "j8VrT",
+              "type": "ref",
+              "ref": "drT0s",
+              "name": "Nav Pill Mobile",
+              "layoutPosition": "absolute",
+              "x": 24,
+              "y": 806,
+              "descendants": {
+                "bfC2b": {
+                  "sweepAngle": -359.9
+                }
+              }
+            }
+          ]
         }
       ]
     },

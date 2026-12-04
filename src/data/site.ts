@@ -1,23 +1,23 @@
 // All your personal info lives here: edit this file to update the site.
 export const site = {
   name: 'Zhannurkhan A.',
+  fullName: 'Zhannurkhan Arystambek',
   title: 'Zhannurkhan A. · Software engineer',
   description: 'Software engineer. I help you sell your product.',
-  email: '', // TODO: public contact email; Contact falls back to LinkedIn when empty
-  socials: [
-    { label: 'GitHub', href: 'https://github.com/zHannur0' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/' }, // TODO: your LinkedIn URL
-  ],
+  email: 'zhannurkhan04@gmail.com',
+  github: 'https://github.com/zHannur0',
+  telegram: 'https://t.me/arstmbk',
+  linkedin: '', // TODO: your LinkedIn profile URL
+  cv: '', // TODO: put your CV in public/ (e.g. public/cv.pdf) and set '/cv.pdf'
+  location: 'Almaty, GMT+5',
 };
 
-export const contactHref = site.email
-  ? `mailto:${site.email}`
-  : site.socials.find((s) => s.label === 'LinkedIn')!.href;
+export const contactHref = '/#contact';
 
 export const nav = [
   { label: 'Work', href: '/#projects' },
   { label: 'About', href: '/#about' },
-  { label: 'Contact', href: contactHref },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export const hero = {
@@ -129,3 +129,6 @@ export const projects: Project[] = [
   { id: 'gh', title: 'Side Projects', client: 'github.com/zHannur0', years: 'ongoing', tile: '#FF8FA3', ink: '#111111',
     description: 'Experiments, tools and things I build for fun.', href: 'https://github.com/zHannur0' },
 ];
+
+// Contact section
+export const contactFacts = ['reply within 24h', site.location, 'open to product work'];
