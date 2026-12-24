@@ -1,5 +1,6 @@
 import { useMemo, useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { useReducedMotion } from './useReducedMotion';
 import { story, companies } from '../../data/site';
 
 const GREY_BAND = 5; // how many words sit in the grey "being read" band ahead of the white ones

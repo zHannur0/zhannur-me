@@ -1,8 +1,10 @@
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import cardData from '../../data/hero-cards.json';
 import { hero, heroCards } from '../../data/site';
+import { useReducedMotion } from './useReducedMotion';
 import MockNode, { u, type Node } from './MockNode';
+import { rewind, scenes } from './heroPlay';
 import { heroVisuals, VISUAL_BASE } from '../../data/heroVisuals';
 
 /*
@@ -95,14 +97,34 @@ function SnapshotCard({ c, base, progress, reduce }: { c: Card; base: number } &
   const opacity = useTransform(progress, [0, STEPS[1], STEPS[2] - 0.08], [1, 1, 0]);
   const pointerEvents = useTransform(opacity, (o) => (o > 0.5 ? 'auto' : 'none'));
   const t = heroCards[c.id];
+
+  // Click: the picture plays its scene, then the caption says how it went for a moment.
+  const artRef = useRef<HTMLDivElement>(null);
+  const timers = useRef<number[]>([]);
+  const [said, setSaid] = useState('');
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const play = () => {
+    const art = artRef.current, scene = scenes[c.id];
+    if (!art || !scene) return;
+    timers.current.forEach(clearTimeout);
+    setSaid('');
+    rewind(art);
+    if (!reduce) {
+      art.closest('.snap')?.animate({ scale: [1, 0.96, 1] }, { duration: 220 });
+      scene.run(art);
+    }
+    const ms = reduce ? 0 : scene.ms;
+    timers.current = [window.setTimeout(() => setSaid(scene.done), ms), window.setTimeout(() => setSaid(''), ms + 1800)];
+  };
+
   const custom = heroVisuals[c.id];
   const art = custom ? (
     // hand-made visual: drawn at VISUAL_BASE width, rescaled to this card
-    <div className="snap-art absolute inset-0" style={{ '--u': `calc(var(--u0) * ${(c.w - 2 * pad) / VISUAL_BASE})` } as any}>
+    <div ref={artRef} className="snap-art absolute inset-0" style={{ '--u': `calc(var(--u0) * ${(c.w - 2 * pad) / VISUAL_BASE})` } as any}>
       {custom.children.map((n, i) => <MockNode key={i} node={n} />)}
     </div>
   ) : (
-    <div className="snap-art absolute inset-0">
+    <div ref={artRef} className="snap-art absolute inset-0">
       {c.visual.children.map((n, i) => <MockNode key={i} node={n} />)}
     </div>
   );
@@ -118,7 +140,7 @@ function SnapshotCard({ c, base, progress, reduce }: { c: Card; base: number } &
             <span>{t.year}</span>
           </div>
           <div className="flex items-center justify-between font-medium leading-tight" style={{ fontSize: u(19 * k), letterSpacing: u(-0.5 * k) }}>
-            {t.metric}
+            {said || t.metric}
             {t.href && (
               <svg viewBox="0 0 24 24" className="snap-arrow" style={{ width: u(16 * k), height: u(16 * k) }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M7 7h10v10" /><path d="M7 17 17 7" />
@@ -145,9 +167,9 @@ function SnapshotCard({ c, base, progress, reduce }: { c: Card; base: number } &
     >
       {t?.href ? (
         // the layer is aria-hidden and GitHub is linked in the footer, so keep this out of the tab order
-        <a href={t.href} target="_blank" rel="noopener noreferrer" tabIndex={-1} className={cardClass} style={cardStyle}>{body}</a>
+        <a href={t.href} target="_blank" rel="noopener noreferrer" tabIndex={-1} onClick={play} className={cardClass} style={cardStyle}>{body}</a>
       ) : (
-        <div className={cardClass} style={cardStyle}>{body}</div>
+        <div onClick={play} className={`${cardClass} cursor-pointer select-none`} style={cardStyle}>{body}</div>
       )}
     </motion.div>
   );
