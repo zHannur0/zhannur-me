@@ -1,0 +1,235 @@
+---
+// "Walk through it": the 3D street. This file holds the text and the controls; the scene is in
+// src/scripts/street.ts and is only downloaded when the visitor gets close to this section.
+import { stops, startStop, rooms } from '../data/street';
+import ArrowUpRight from './icons/ArrowUpRight.astro';
+
+const side = 'px-6 md:px-[clamp(24px,5.5vw,80px)]';
+const chip = 'flex h-11 items-center gap-2 whitespace-nowrap rounded-[22px] bg-pill px-5 text-[14px] outline outline-1 -outline-offset-[0.5px] outline-line transition-colors hover:bg-line';
+const round = 'grid size-11 shrink-0 place-items-center rounded-full bg-pill outline outline-1 -outline-offset-[0.5px] outline-line transition-colors hover:bg-line disabled:opacity-35 disabled:hover:bg-pill';
+// the scene does not need the texts
+const sceneStops = stops.map(({ kind, name, years, floors, current, tile, ink, mock, prop, room }) => ({ kind, name, years, floors, current, tile, ink, mock, prop, room }));
+---
+
+<section id="street" data-street data-start={startStop} aria-labelledby="street-title" class="pt-[72px] leading-[normal] lg:pt-[100px]">
+  <header class:list={['flex flex-wrap items-end justify-between gap-6', side]}>
+    <div class="flex flex-col gap-2.5 lg:gap-3.5">
+      <p class="font-mono text-[10px] uppercase tracking-[1px] text-muted lg:text-[12px]">05 — The street</p>
+      <h2 id="street-title" class="text-[40px] leading-none tracking-[-1.6px] lg:text-[64px] lg:tracking-[-2.6px]">Walk through it.</h2>
+    </div>
+    <p class="font-mono text-[12px] leading-[1.6] text-muted sm:text-right">
+      one building per job, one floor per year
+      <br />
+      <span class="pointer-coarse:hidden">click a building or use ← →</span>
+      <span class="hidden pointer-coarse:inline">tap a building or swipe</span>
+      <span class="block"><span data-street-lit>0</span>/{stops.length} lit</span>
+    </p>
+  </header>
+
+  <div class="relative" data-street-stage>
+    <canvas data-street-canvas aria-hidden="true" class="block h-[400px] w-full touch-pan-y select-none md:h-[clamp(400px,54svh,600px)]"></canvas>
+  </div>
+
+  <!-- inside a building: shown instead of the street controls -->
+  <div data-room hidden class={`relative -mt-14 md:mt-0 ${side}`}>
+    <p data-room-say aria-live="polite" class="min-h-[4.6em] pt-4 md:border-t md:border-line text-[17px] leading-[1.45] md:min-h-[3.6em] md:text-[20px] md:tracking-[-0.3px]"></p>
+    {stops.map((s, i) => {
+      const room = s.room && rooms[s.room];
+      if (!room) return null;
+      const story = room.story.filter((x) => x.text);
+      return (
+        <div data-room-panel={i} hidden>
+          <div class="flex flex-wrap items-center gap-2">
+            {room.actions.map((a) => (
+              <button type="button" data-room-run={a.id} aria-pressed={a.toggle ? 'true' : undefined} class={`${chip} group`}>
+                {a.toggle && <span class="size-2 rounded-full bg-dim group-aria-pressed:bg-live"></span>}{a.label}
+              </button>
+            ))}
+            <button type="button" data-room-exit class={`${chip} text-muted`}>← Back to the street</button>
+          </div>
+          <div class="flex flex-wrap items-end justify-between gap-4 pt-6">
+            <div>
+              <h3 class="text-[24px] font-medium tracking-[-0.7px] lg:text-[28px]">{room.title}</h3>
+              <p class="mt-1 text-[14px] text-muted">A simplified demo of the idea, not the real product.</p>
+            </div>
+            {s.href && (
+              <a href={s.href} target="_blank" rel="noopener noreferrer" class="flex h-11 items-center gap-1.5 whitespace-nowrap rounded-[22px] bg-fg px-5 text-[14px] font-medium text-bg transition-opacity hover:opacity-85">
+                {s.linkLabel} <ArrowUpRight />
+              </a>
+            )}
+          </div>
+          {story.length > 0 && (
+            <dl class="mt-6 grid gap-6 border-t border-line pt-6 md:grid-cols-3 md:gap-10">
+              {story.map((x) => <div><dt class="font-mono text-[12px] text-muted">{x.label}</dt><dd class="mt-2 text-[16px] leading-[1.5]">{x.text}</dd></div>)}
+            </dl>
+          )}
+        </div>
+      );
+    })}
+  </div>
+
+  <div class={side} data-street-controls>
+    <div role="group" aria-label="Stops on the street" class="flex items-center gap-2 border-t border-line pt-4">
+      <button type="button" data-street-step="-1" aria-label="Previous stop" class={round}>
+        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+      </button>
+      <button type="button" data-street-step="1" aria-label="Next stop" class={round}>
+        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+      </button>
+      <ul class="tabs relative ml-2 flex min-w-0 flex-1 gap-1 overflow-x-auto pr-8">
+        {stops.map((s, i) => (
+          <li class="shrink-0">
+            <button type="button" data-street-tab={i} aria-pressed={String(i === startStop)} class="ring-inset whitespace-nowrap rounded-full px-3 py-2.5 font-mono text-[12px] text-muted transition-colors hover:text-fg aria-pressed:bg-pill aria-pressed:text-fg">{s.name}</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- all panels share one grid cell, so the height does not jump -->
+    <div class="grid pt-6" aria-live="polite">
+      {stops.map((s, i) => (
+        <article data-street-panel class="grid content-start gap-3 [grid-area:1/1] md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_190px] md:gap-10" style={i === startStop ? undefined : 'visibility:hidden'}>
+          <div>
+            <h3 class="flex items-center gap-2.5 text-[24px] font-medium tracking-[-0.7px] lg:text-[28px]">
+              {s.name}
+              {s.current && <span class="size-[7px] rounded-full bg-live"><span class="sr-only">(current)</span></span>}
+            </h3>
+            <p class="mt-1 text-[15px] text-muted">{[s.role, s.years].filter(Boolean).join(' · ')}</p>
+          </div>
+          <div class="flex flex-col items-start gap-2.5">
+            {s.note && <span class="px-[9px] py-[5px] font-mono text-[11px]" style={{ background: s.tile, color: s.ink }}>{s.note}</span>}
+            {s.description && <p class="max-w-[52ch] text-[16px] leading-[1.5]">{s.description}</p>}
+            {s.tags.length > 0 && <p class="font-mono text-[12px] text-muted">{s.tags.join(' / ')}</p>}
+          </div>
+          <div class="flex flex-wrap items-start gap-2 md:flex-col md:items-end">
+          {s.room && <button type="button" data-street-enter class="flex h-11 items-center whitespace-nowrap rounded-[22px] bg-live px-5 text-[14px] font-medium text-bg transition-opacity hover:opacity-85">Go inside</button>}
+          {s.href && (
+            <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined} class="flex h-11 w-fit items-center gap-1.5 whitespace-nowrap rounded-[22px] bg-fg px-5 text-[14px] font-medium text-bg transition-opacity hover:opacity-85">
+              {s.linkLabel} <ArrowUpRight />
+            </a>
+          )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <script type="application/json" data-street-data set:html={JSON.stringify(sceneStops).replaceAll('<', '\\u003c')} />
+</section>
+<noscript><style>#street { display: none; }</style></noscript>
+
+<style>
+  [data-street-canvas] { mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+  .tabs { scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+  :global(.street-aura) {
+    position: absolute;
+    pointer-events: none;
+    font: 600 13px var(--font-mono);
+    color: var(--live);
+    animation: street-float 0.9s ease-out forwards;
+  }
+  @keyframes street-float { to { opacity: 0; translate: 0 -40px; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-street]');
+  if (root) {
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const canvas = $<HTMLCanvasElement>('[data-street-canvas]');
+    const stage = $<HTMLElement>('[data-street-stage]');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-street-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-street-panel]')];
+    const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-street-step]')];
+    const list = tabs[0].closest('ul')!;
+    let current = Number(root.dataset.start);
+    let inside = false;
+
+    const show = (i: number) => {
+      current = i;
+      panels.forEach((p, k) => { p.style.visibility = k === i ? '' : 'hidden'; });
+      tabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+      steps.forEach((s) => { const n = i + Number(s.dataset.streetStep); s.disabled = n < 0 || n >= tabs.length; });
+      const li = tabs[i].parentElement!;
+      list.scrollTo({ left: li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior: 'smooth' });
+    };
+
+    // One dropped request should not cost the visitor the whole section. Browsers remember a failed
+    // module by its URL, so a retry has to ask for a slightly different one (it is in the error text).
+    type StreetModule = typeof import('../scripts/street');
+    const download = async (): Promise<StreetModule> => {
+      let error: unknown;
+      for (let i = 0; i < 4; i++) {
+        const url = String(error).match(/https?:\/\/[^\s?]+\.js/)?.[0];
+        try {
+          return await (url ? import(/* @vite-ignore */ `${url}?retry=${i}`) : import('../scripts/street'));
+        } catch (err) {
+          error = err;
+          await new Promise((r) => setTimeout(r, 600 * (i + 1)));
+        }
+      }
+      throw error;
+    };
+
+    const load = async () => {
+      try {
+        const { createStreet } = await download();
+        const street = await createStreet({
+          canvas,
+          stops: JSON.parse($('[data-street-data]').textContent!),
+          start: current,
+          reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+          onSelect: show,
+          onLit: (n) => { $('[data-street-lit]').textContent = String(n); },
+          onSay: (text) => { $('[data-room-say]').textContent = text; },
+          onRoom: (now) => {
+            inside = now;
+            $<HTMLElement>('[data-room]').hidden = !now;
+            $<HTMLElement>('[data-street-controls]').hidden = now;
+            root.querySelectorAll<HTMLElement>('[data-room-panel]').forEach((p) => { p.hidden = Number(p.dataset.roomPanel) !== current; });
+            // keep the keyboard where the visitor is
+            const next = now ? `[data-room-panel="${current}"] [data-room-run]` : '[data-street-panel]:not([style*="hidden"]) [data-street-enter]';
+            $<HTMLElement>(next).focus({ preventScroll: true });
+          },
+          onPoke: (x, y) => {
+            const box = stage.getBoundingClientRect();
+            const el = Object.assign(document.createElement('span'), { className: 'street-aura', textContent: '+aura' });
+            el.style.left = `${x - box.left - 20}px`;
+            el.style.top = `${y - box.top - 50}px`;
+            stage.append(el);
+            el.addEventListener('animationend', () => el.remove());
+          },
+        });
+        show(current);
+        tabs.forEach((t, i) => t.addEventListener('click', () => street.go(i)));
+        steps.forEach((s) => s.addEventListener('click', () => street.step(Number(s.dataset.streetStep))));
+
+        root.querySelectorAll('[data-street-enter]').forEach((b) => b.addEventListener('click', street.enter));
+        root.querySelectorAll('[data-room-exit]').forEach((b) => b.addEventListener('click', street.exit));
+        root.querySelectorAll<HTMLElement>('[data-room-run]').forEach((b) => b.addEventListener('click', () => {
+          if (b.ariaPressed) b.ariaPressed = String(b.ariaPressed !== 'true');
+          street.run(b.dataset.roomRun!);
+        }));
+        addEventListener('keydown', (e) => { if (inside && e.key === 'Escape') street.exit(); });
+
+        // ← → work whenever the scene fills most of the screen
+        let active = false;
+        new IntersectionObserver((entries) => { active = entries.at(-1)!.isIntersecting; }, { threshold: 0.6 }).observe(canvas);
+        addEventListener('keydown', (e) => {
+          if (!active || inside || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          street.step(e.key === 'ArrowLeft' ? -1 : 1);
+        });
+      } catch (err) {
+        // No WebGL (or no network): the same facts are in "Experience" and "Projects", so drop the section.
+        console.warn('Street scene unavailable', err);
+        root.hidden = true;
+      }
+    };
+
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+    }, { rootMargin: '1200px 0px' });
+    io.observe(root);
+  }
+</script>

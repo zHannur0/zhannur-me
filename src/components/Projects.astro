@@ -18,7 +18,8 @@ const years = projects.map((p) => p.years).join(' ');
     <p class="hidden w-[260px] text-right font-mono text-[12px] leading-[1.6] text-muted sm:block">
       {projects.length} projects · 2022 — now<br />
       <span class="pointer-coarse:hidden">hover a cell to open it</span>
-      <span class="hidden pointer-coarse:inline">tap a cell to open it</span>
+      <span class="hidden pointer-coarse:inline">tap a cell to open it</span><br />
+      <a href="#street" class="underline underline-offset-4 hover:text-fg">or play with them below</a>
     </p>
   </header>
 
@@ -35,7 +36,7 @@ const years = projects.map((p) => p.years).join(' ');
             href={p.href}
             target={p.href ? '_blank' : undefined}
             rel={p.href ? 'noopener noreferrer' : undefined}
-            class="cell ring-inset group relative flex h-[300px] flex-col overflow-hidden p-5 transition-colors duration-300 hover:bg-(--tile) focus-visible:bg-(--tile)"
+            class="cell ring-inset group relative flex h-[300px] flex-col overflow-hidden no-hover:h-[340px] p-5 transition-colors duration-300 hover:bg-(--tile) focus-visible:bg-(--tile)"
             style={{ '--tile': p.tile, '--ink': p.ink, '--s0': s0, '--s1': s1 }}
           >
             <div class="flex justify-between font-mono text-[12px] text-muted transition-colors duration-300 group-hover:text-(--ink)/70 group-focus-visible:text-(--ink)/70">
@@ -53,9 +54,15 @@ const years = projects.map((p) => p.years).join(' ');
             </div>
 
             <div class="flex items-end justify-between gap-4 transition-[opacity,transform] duration-300 group-hover:translate-y-2 group-hover:opacity-0 group-focus-visible:translate-y-2 group-focus-visible:opacity-0">
-              <h3 class="text-[17px] font-medium">{p.title}</h3>
+              <h3 class="flex items-center gap-1.5 text-[17px] font-medium">
+                {p.title}
+                {p.href && <span class="hidden text-muted no-hover:inline"><ArrowUpRight /></span>}
+              </h3>
               <span class="truncate font-mono text-[11px] text-muted">{p.client}</span>
             </div>
+
+            <!-- phones cannot hover, so the text is always there -->
+            <p class="mt-2 hidden text-[14px] leading-[1.45] text-muted no-hover:block">{p.description}</p>
 
             <!-- open state -->
             <div class="pointer-events-none absolute bottom-5 left-5 flex w-[210px] translate-y-3 flex-col items-start gap-1.5 text-(--ink) opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-75 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
